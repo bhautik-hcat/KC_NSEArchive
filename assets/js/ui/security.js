@@ -109,7 +109,7 @@ function bindSymbolSearch() {
 
 function selectAndScrollToSymbol(sym) {
   renderSecurityDeepDive(sym);
-  document.getElementById('security-terminal').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById('security-terminal').scrollIntoView({ block: 'start' });
 }
 
 function renderSecurityDeepDive(symbolInput) {

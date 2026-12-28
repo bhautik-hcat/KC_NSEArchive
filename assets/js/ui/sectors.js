@@ -134,7 +134,7 @@ async function toggleSectorStocks(list, label) {
   });
   renderSectorStocks();
   if (closing) return;
-  document.getElementById('sectorStocks').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.getElementById('sectorStocks').scrollIntoView({ block: 'nearest' });
   await loadIndexMembers(list);
   renderSectorStocks();
 }

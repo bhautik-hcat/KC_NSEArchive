@@ -17,10 +17,15 @@ function renderMarketBreadth() {
     }
   }
 
-  document.getElementById('statTotalStocks').textContent = eqRows.length.toLocaleString('en-IN');
-  document.getElementById('statAdvDec').innerHTML = `<span class="text-emerald-400">${adv}</span> <span class="text-ivory/35">/</span> <span class="text-crimson-400">${dec}</span>`;
-  document.getElementById('statTotalTurnover').textContent = `₹${Math.round(totalTurnCr).toLocaleString('en-IN')} Cr`;
-  document.getElementById('statAvgDeliv').textContent = delivCount ? `${(delivSum / delivCount).toFixed(2)}%` : '—';
+  const count = v => Math.round(v).toLocaleString('en-IN');
+  const byId = id => document.getElementById(id);
+  Motion.countUp('stocks', byId('statTotalStocks'), eqRows.length, count);
+  const advDec = byId('statAdvDec');
+  advDec.innerHTML = `<span class="text-emerald-400"></span> <span class="text-ivory/35">/</span> <span class="text-crimson-400"></span>`;
+  Motion.countUp('advances', advDec.firstElementChild, adv, v => String(Math.round(v)));
+  Motion.countUp('declines', advDec.lastElementChild, dec, v => String(Math.round(v)));
+  Motion.countUp('turnover', byId('statTotalTurnover'), totalTurnCr, v => `₹${count(v)} Cr`);
+  Motion.countUp('delivery', byId('statAvgDeliv'), delivCount ? delivSum / delivCount : NaN, v => `${v.toFixed(2)}%`);
 }
 
 function renderLiveTicker() {

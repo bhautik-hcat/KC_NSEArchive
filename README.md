@@ -67,7 +67,7 @@ flowchart LR
 
 - Python 3.8 or newer. Run `py -m pip install -r requirements.txt` to enable FII derivatives statistics; everything else uses the standard library.
 - A modern browser (Chrome, Edge, or Firefox).
-- Internet access to `cdn.tailwindcss.com` and `fonts.googleapis.com` for styling, and to the NSE archive hosts for data.
+- Internet access to `cdn.tailwindcss.com` and `fonts.googleapis.com` for styling, `cdn.jsdelivr.net` for GSAP animations (the terminal works without them), and to the NSE archive hosts for data.
 
 ## How to Run
 

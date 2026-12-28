@@ -5,6 +5,7 @@ function setPageLoading(loading) {
   document.getElementById('pageLoader').classList.toggle('hidden', !loading);
   // Keeps keyboard focus off the controls behind the overlay
   document.querySelectorAll('body > header, #appShell').forEach(el => { el.inert = loading; });
+  if (!loading) Motion.pageReady();
 }
 
 function setSyncStatus(state, message) {

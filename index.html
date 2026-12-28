@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="assets/css/components.css" />
   <link rel="stylesheet" href="assets/css/layouts.css" />
   <link rel="stylesheet" href="assets/css/typography.css" />
+  <link rel="stylesheet" href="assets/css/motion.css" />
 </head>
 <body class="antialiased">
 
@@ -46,12 +47,15 @@
 
   <div data-include="partials/stock-drawer.html"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+
   <!-- Classic scripts share one global scope, so load order matters -->
   <script src="assets/js/include.js"></script>
   <script src="assets/js/state.js"></script>
   <script src="assets/js/utils.js"></script>
   <script src="assets/js/csv.js"></script>
   <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui/motion.js"></script>
   <script src="assets/js/ui/theme-layout.js"></script>
   <script src="assets/js/ui/status.js"></script>
   <script src="assets/js/ui/market.js"></script>

@@ -86,17 +86,12 @@ th[aria-sort="descending"] .sort-btn::after { content: ' \25BC'; opacity: 1; col
 #stockDrawer[open] {
   display: flex;
   flex-direction: column;
-  animation: drawerIn 0.2s ease;
 }
-#stockDrawer::backdrop { background: rgba(0, 0, 0, 0.5); }
+#stockDrawer::backdrop { background: rgba(0, 0, 0, 0.5); transition: opacity 0.25s ease; }
+#stockDrawer[open]::backdrop { animation: fadeIn 0.3s ease; }
+#stockDrawer.is-closing::backdrop { opacity: 0; }
 html:has(#stockDrawer[open]) { overflow: hidden; }
 #stockDrawerBody { flex: 1 0 auto; }
-@keyframes drawerIn {
-  from { transform: translateX(100%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  #stockDrawer[open] { animation: none; }
-}
 
 /* The deep-dive's breakpoints follow the window, so the narrower drawer overrides them */
 #stockDrawer .editorial-container {

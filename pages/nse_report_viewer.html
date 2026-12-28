@@ -47,6 +47,12 @@
     tbody tr:hover { background: var(--canvas); }
     .num { text-align: right; }
     .empty { text-align: center; padding: 2.5rem; opacity: 0.6; }
+    nav a, button, input, select, tbody tr { transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, scale 0.12s ease; }
+    button:active:not(:disabled) { scale: 0.97; }
+    @media (prefers-reduced-motion: reduce) {
+      nav a, button, input, select, tbody tr { transition: none; }
+      button:active:not(:disabled) { scale: none; }
+    }
   </style>
 </head>
 <body>
