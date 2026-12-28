@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KASTBHANJAN CAPITAL | Stock Market Glossary</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <link rel="stylesheet" href="../assets/css/glossary.css" />
+</head>
+<body data-lang="both">
+  <main>
+    <a class="back" href="../index.html">&larr; Back to Terminal</a>
+
+    <header>
+      <div>
+        <h1>Stock Market Glossary</h1>
+        <p class="intro">Simple meanings of the terms used in this terminal. <span lang="gu">આ ટર્મિનલમાં વપરાતા શબ્દોના સરળ અર્થ.</span></p>
+      </div>
+      <div class="group" role="group" aria-label="Definition language">
+        <button type="button" data-set-lang="both">Both</button>
+        <button type="button" data-set-lang="en">English</button>
+        <button type="button" data-set-lang="gu" lang="gu">ગુજરાતી</button>
+      </div>
+    </header>
+
+    <div class="filters">
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Search a term, e.g. VWAP, put call, ડિલિવરી" aria-label="Search the glossary" />
+      <select id="categorySelect" aria-label="Filter by type">
+        <option value="">All types</option>
+        <option value="term">Market terms</option>
+        <option value="action">Verbs &amp; actions</option>
+        <option value="abbreviation">Abbreviations</option>
+      </select>
+      <select id="sectionSelect" aria-label="Filter by terminal section">
+        <option value="">All sections</option>
+      </select>
+    </div>
+
+    <nav id="letterBar" class="letters" aria-label="Alphabetical index"></nav>
+
+    <p id="resultCount" class="count" role="status"></p>
+    <div id="termList"></div>
+
+    <p class="disclaimer">For learning only. This is not investment advice.</p>
+  </main>
+
+  <script src="../assets/js/glossary-data.js"></script>
+  <script src="../assets/js/glossary.js"></script>
+</body>
+</html>

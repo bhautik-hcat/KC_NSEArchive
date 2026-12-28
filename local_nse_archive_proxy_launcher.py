@@ -23,7 +23,7 @@ HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", 10000))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HTML_FILE = "index.html"
-PUBLIC_FILES = {HTML_FILE, "pages/nse_report_viewer.html"}
+PUBLIC_FILES = {HTML_FILE, "pages/nse_report_viewer.html", "pages/glossary.html"}
 PUBLIC_DIRS = ("assets/", "partials/")
 PUBLIC_TYPES = (".html", ".js", ".css")
 

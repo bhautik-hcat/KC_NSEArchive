@@ -32,7 +32,7 @@ function bindEvents() {
 
   document.getElementById('sidebarToggleBtn').addEventListener('click', toggleSidebar);
   document.getElementById('sidebarBackdrop').addEventListener('click', () => setSidebarOpen(false));
-  document.querySelectorAll('.spy-link').forEach(link => {
+  document.querySelectorAll('#sidebarRail nav a').forEach(link => {
     link.addEventListener('click', () => setSidebarOpen(false));
   });
   document.addEventListener('keydown', (e) => {
@@ -247,7 +247,10 @@ async function startApp() {
   initSidebarScrollSpy();
 
   // The browser cannot jump to a #section that did not exist when the page loaded
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  const jumpToHash = () => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  };
+  jumpToHash();
 
   const today = new Date();
   document.getElementById('nseDateInput').value = formatInputDate(today);
@@ -255,7 +258,9 @@ async function startApp() {
   nseState.hasLocalProxy = await detectLocalProxy();
   document.getElementById('loadCsvLabel').classList.toggle('hidden', nseState.hasLocalProxy);
 
-  syncFromNseArchives(today);
+  await syncFromNseArchives(today);
+  // Loaded data changes section heights, which moves the target
+  jumpToHash();
 }
 
 startApp();

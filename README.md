@@ -10,6 +10,7 @@ An equity terminal that loads end-of-day (EOD) market data from the official NSE
 | `partials/` | HTML for each page section (header, sidebar, sync panel, indices, security, screener, FII/DII, deals, F&O, footer). |
 | `assets/css/` | Theme colors, component styles, and layout modes. |
 | `assets/js/` | Tailwind config, state, helpers, CSV parsing, data sync, and startup. `ui/` holds one renderer per area. |
+| `pages/glossary.html` | English and Gujarati stock market glossary. Its terms are in `assets/js/glossary-data.js`. |
 | `pages/nse_report_viewer.html` | Paginated, searchable view of a single NSE report. |
 | `local_nse_archive_proxy_launcher.py` | Zero-dependency Python HTTP server. Serves the pages and proxies allow-listed NSE CSV files. |
 | `backend/fo_bhavcopy.py` | Downloads, unzips, and summarizes the F&O bhavcopy for the server. |
@@ -58,6 +59,7 @@ flowchart LR
 - **Stock drawer:** clicking a screener row opens the security view in a panel on the right.
 - **Sectors:** screener column and filter, plus a sector summary (stocks, advances, declines, average change, turnover). Based on NSE's Total Market list; other securities are unclassified.
 - **Sector heatmap:** click a sector to list its index members' prices below the map. Sectors and their member lists are defined in `assets/js/ui/sectors.js`.
+- **Glossary:** searchable A–Z list of the terms used in the terminal, in English and Gujarati. Open it from the sidebar, or use **Terms explained** under a section heading.
 - **Report viewer:** sorting by any column, pagination (25 to 250 rows), search across all columns, and a link to the original CSV.
 - **Layout and theme:** A collapsible sidebar (a slide-out drawer on small screens) with a dark and light theme toggle. Both choices are saved in `localStorage`.
 
@@ -108,7 +110,7 @@ $env:PORT=8080; py local_nse_archive_proxy_launcher.py
 | `/api/fiidii/history?scope=all\|nse` | Saved FII/DII cash figures, oldest first. |
 | `/api/fiidii?scope=all\|nse` | Returns FII/DII cash market JSON from `www.nseindia.com` (`fiidiiTradeReact` or `fiidiiTradeNse`). NSE offers only the latest session, and these responses are not cached. |
 
-Only `index.html`, `pages/nse_report_viewer.html`, `assets/`, and `partials/` are served as static files.
+Only `index.html`, `pages/nse_report_viewer.html`, `pages/glossary.html`, `assets/`, and `partials/` are served as static files.
 
 ## Security and Behavior Notes
 
