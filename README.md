@@ -88,6 +88,20 @@ To use another port, set the `PORT` environment variable before starting:
 $env:PORT=8080; py local_nse_archive_proxy_launcher.py
 ```
 
+### Deploying on Render
+
+The repo includes a `render.yaml` Blueprint (Python web service, health check on `/api/health`, Python 3.12.8).
+
+1. Push the repo to GitHub or GitLab.
+2. In Render, choose **New > Blueprint** and select the repo. Render reads `render.yaml`.
+3. Deploy. The service runs `pip install -r requirements.txt` and then `python local_nse_archive_proxy_launcher.py`. Render supplies `PORT`, and `RENDER=true` makes the server bind to `0.0.0.0`.
+
+Notes for the hosted version:
+
+- The free plan has an ephemeral disk. The `.cache/` folder and `data/fiidii_history.json` reset on every restart or redeploy. Use a paid plan with a persistent disk to keep FII/DII history.
+- The free plan sleeps after inactivity, so the first load can take a minute.
+- NSE may block requests from cloud IP ranges. If data does not load, the page falls back to Standalone mode.
+
 ### Opening the page without the proxy
 
 `index.html` cannot be opened directly from disk, because browsers block it from loading the files in `partials/`. Always start the server first.

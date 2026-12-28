@@ -17,7 +17,8 @@ import urllib.request
 
 from backend import fii_stats, fo_bhavcopy, nse_history
 
-HOST = os.environ.get("HOST", "127.0.0.1")
+# Render sets RENDER=true and routes public traffic to all interfaces; local runs stay on loopback
+HOST = os.environ.get("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1")
 PORT = int(os.environ.get("PORT", 10000))
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HTML_FILE = "index.html"

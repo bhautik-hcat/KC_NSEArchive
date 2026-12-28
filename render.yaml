@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kastbhanjan-nse-terminal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python local_nse_archive_proxy_launcher.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
