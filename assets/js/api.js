@@ -47,6 +47,7 @@ function showSession(sessionDate) {
   loadFiiStats(ddmmyyyy);
   loadTrends(ddmmyyyy);
   loadParticipantData(ddmmyyyy);
+  renderCashFlows();
 }
 
 function fetchIndicesCSV(ddmmyyyy) {

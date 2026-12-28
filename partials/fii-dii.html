@@ -31,19 +31,8 @@
       </div>
     </div>
 
-    <!-- Saved Cash Market History -->
+    <!-- Latest Session Summary -->
     <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
-      <div class="px-4 py-3 border-b border-white/[0.08]">
-        <h3 class="font-serif text-xl font-semibold text-ivory">Cash Flow History (₹ Crore)</h3>
-        <span id="cashHistorySummary" class="font-mono text-[11px] text-ivory/50">—</span>
-      </div>
-      <figure class="p-4 border-b border-white/[0.08] font-mono">
-        <figcaption class="text-[11px] mb-2">
-          <span class="text-ivory/55 block">Net buy or sell. <span class="text-gold-400 font-semibold">FII in teal</span>, DII in the text colour.</span>
-          <span id="trendCashReadout" class="text-ivory" aria-live="polite">—</span>
-        </figcaption>
-        <canvas id="trendCash" class="w-full h-44 block" role="img" aria-label="FII and DII net cash flows by saved session"></canvas>
-      </figure>
       <div class="overflow-x-auto minimal-scroll">
         <table class="w-full border-collapse font-mono text-xs text-right">
           <thead class="bg-elevated text-[10px] uppercase text-ivory/55">
@@ -58,18 +47,10 @@
               <th class="py-3 px-3 text-right text-gold-400">FII/DII Net</th>
             </tr>
           </thead>
-          <tbody id="cashHistoryBody" class="divide-y divide-white/[0.06]">
-            <tr><td colspan="8" class="py-8 text-center text-ivory/50">Awaiting saved history (requires the local server)...</td></tr>
+          <tbody id="cashSessionBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="8" class="py-8 text-center text-ivory/50">Awaiting NSE data (requires the local server)...</td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
-        <span>Only sessions saved while the server was running are listed.</span>
-        <div class="flex items-center gap-1.5">
-          <button type="button" id="cashHistoryPrev" class="page-btn" disabled>&lsaquo; Newer</button>
-          <span id="cashHistoryPage" class="px-1">Page 1 of 1</span>
-          <button type="button" id="cashHistoryNext" class="page-btn" disabled>Older &rsaquo;</button>
-        </div>
       </div>
     </div>
 

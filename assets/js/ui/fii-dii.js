@@ -27,24 +27,56 @@ async function loadCashFlows() {
     }
   }));
   renderCashFlows();
-  // Read after the requests above, which are what save the latest session
-  await loadCashHistory();
+}
+
+function renderCashSession(rows, emptyText) {
+  const row = document.createElement('tr');
+  const cell = (text, className) => {
+    const td = document.createElement('td');
+    td.className = `py-2 px-3 whitespace-nowrap ${className}`;
+    td.textContent = text;
+    row.append(td);
+    return td;
+  };
+  const signed = v => `${v > 0 ? '+' : ''}${fmtNum(v)}`;
+  const fii = rows.find(r => r.category === 'FII/FPI');
+  const dii = rows.find(r => r.category === 'DII');
+
+  if (fii && dii) {
+    cell(fii.date, 'text-left text-ivory');
+    for (const who of [fii, dii]) {
+      const net = parseNum(who.netValue);
+      cell(fmtNum(parseNum(who.buyValue)), 'text-ivory/75');
+      cell(fmtNum(parseNum(who.sellValue)), 'text-ivory/75');
+      cell(signed(net), `font-semibold ${netColor(net)}`);
+    }
+    const combined = parseNum(fii.netValue) + parseNum(dii.netValue);
+    cell(signed(combined), `font-semibold ${netColor(combined)}`);
+  } else {
+    cell(emptyText, 'py-8 text-center text-ivory/50').colSpan = 8;
+  }
+  document.getElementById('cashSessionBody').replaceChildren(row);
 }
 
 function renderCashFlows() {
-  renderCashHistory();
   const rows = fiiDiiState.cash[fiiDiiState.scope];
   const cards = document.getElementById('fiiDiiCashCards');
   const dateLabel = document.getElementById('fiiDiiCashDate');
+  const latest = Array.isArray(rows) && rows.length ? rows[0].date : '';
+  dateLabel.textContent = latest ? `Latest published session: ${latest}` : '—';
 
-  if (!Array.isArray(rows) || !rows.length) {
-    dateLabel.textContent = '—';
-    cards.innerHTML = `<p class="font-mono text-xs text-ivory/50">Cash market figures are unavailable right now.</p>`;
+  // NSE's feed takes no date, so another session's figures must not appear under the picked one
+  const picked = nseState.ddmmyyyy;
+  let problem = latest ? '' : 'Cash market figures are unavailable right now.';
+  if (latest && picked && picked !== formatDDMMYYYY(new Date(latest.replace(/-/g, ' ')))) {
+    problem = `No cash figures for ${picked.slice(0, 2)}-${picked.slice(2, 4)}-${picked.slice(4)}. NSE publishes only the latest session.`;
+  }
+  renderCashSession(problem ? [] : rows, problem);
+
+  if (problem) {
+    cards.innerHTML = `<p class="font-mono text-xs text-ivory/50">${escapeHtml(problem)}</p>`;
     return;
   }
-
-  // The API has no date parameter, so this can differ from the date picked above
-  dateLabel.textContent = `Latest published session: ${rows[0].date}`;
 
   cards.innerHTML = [['FII/FPI', 'FII / FPI'], ['DII', 'DII']].map(([category, label]) => {
     const row = rows.find(r => r.category === category);

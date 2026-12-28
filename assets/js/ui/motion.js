@@ -10,7 +10,7 @@ const Motion = (() => {
   // Only containers are faded, never individual rows, so the cost does not grow with table size
   const DATA_REGIONS = [
     'screenerTableBody', 'indicesTableBody', 'valuationBody', 'sectorStocksBody', 'sectorSummaryBody',
-    'dealsTableBody', 'foBuildupBody', 'foChainBody', 'cashHistoryBody', 'fiiDiiFoBody', 'fiiStatsBody',
+    'dealsTableBody', 'foBuildupBody', 'foChainBody', 'cashSessionBody', 'fiiDiiFoBody', 'fiiStatsBody',
     'fiiDiiCashCards', 'foCards', 'sectorHeatmap', 'quickWatchlist', 'stockFlags'
   ];
   const FADE_GAP_MS = 300;

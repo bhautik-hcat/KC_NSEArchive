@@ -16,7 +16,6 @@ An equity terminal that loads end-of-day (EOD) market data from the official NSE
 | `backend/fo_bhavcopy.py` | Downloads, unzips, and summarizes the F&O bhavcopy for the server. |
 | `backend/nse_history.py` | Builds multi-session price, delivery, and FII/DII history, cached in `.cache/`. |
 | `backend/fii_stats.py` | Reads the FII derivatives statistics workbook. |
-| `backend/fiidii_history.py` | Saves each session's FII/DII cash figures in `data/fiidii_history.json`. Back this file up; it cannot be rebuilt. |
 | `requirements.txt` | Lists `xlrd`, needed only for FII derivatives statistics. |
 
 The scripts are plain (non-module) scripts that share one global scope, so keep the order listed in `index.html`.
@@ -55,7 +54,6 @@ flowchart LR
 - **Short selling:** shares sold short per stock, shown with its trade date.
 - **FII derivatives statistics:** buy, sell, and open interest by product.
 - **Delivery & volume spikes:** screener tab for EQ stocks (at least ₹1 Cr turnover) with volume at least 2× the previous 20-session average, delivery % at least 20 points above it, or both.
-- **FII/DII cash history:** chart, totals, and table of saved sessions. The server saves the latest session when it starts, every 3 hours, and when the page is opened.
 - **Stock drawer:** clicking a screener row opens the security view in a panel on the right.
 - **Sectors:** screener column and filter, plus a sector summary (stocks, advances, declines, average change, turnover). Based on NSE's Total Market list; other securities are unclassified.
 - **Sector heatmap:** click a sector to list its index members' prices below the map. Sectors and their member lists are defined in `assets/js/ui/sectors.js`.
@@ -107,7 +105,6 @@ $env:PORT=8080; py local_nse_archive_proxy_launcher.py
 | `/api/history/participants?date=DDMMYYYY&sessions=10\|20\|30` | FII/DII net futures contracts per session. |
 | `/api/fii-stats?date=DDMMYYYY` | FII derivatives statistics from the `.xls` report. |
 | `/api/history/averages?date=DDMMYYYY&sessions=10\|20\|30` | Average volume and delivery % per symbol over the sessions before the date. |
-| `/api/fiidii/history?scope=all\|nse` | Saved FII/DII cash figures, oldest first. |
 | `/api/fiidii?scope=all\|nse` | Returns FII/DII cash market JSON from `www.nseindia.com` (`fiidiiTradeReact` or `fiidiiTradeNse`). NSE offers only the latest session, and these responses are not cached. |
 
 Only `index.html`, `pages/nse_report_viewer.html`, `pages/glossary.html`, `assets/`, and `partials/` are served as static files.

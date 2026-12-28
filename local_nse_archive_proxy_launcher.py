@@ -12,12 +12,10 @@ import gzip
 import json
 import os
 import re
-import threading
-import time
 import urllib.error
 import urllib.request
 
-from backend import fii_stats, fiidii_history, fo_bhavcopy, nse_history
+from backend import fii_stats, fo_bhavcopy, nse_history
 
 HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", 10000))
@@ -157,15 +155,6 @@ class NSEProxyHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def serve_fiidii_history(self, scope):
-        if scope not in FIIDII_URLS:
-            return self.send_json(400, {"error": "Unknown scope."})
-        try:
-            points = fiidii_history.points(scope)
-        except (OSError, ValueError) as e:
-            return self.send_json(500, {"error": f"Could not read the saved history: {e}"})
-        self.send_json(200, {"points": points})
-
     def do_GET(self):
         parsed = urlparse(self.path)
         if parsed.path == "/":
@@ -189,9 +178,6 @@ class NSEProxyHandler(SimpleHTTPRequestHandler):
 
         if parsed.path == "/api/fii-stats":
             return self.serve_fii_stats(parse_qs(parsed.query))
-
-        if parsed.path == "/api/fiidii/history":
-            return self.serve_fiidii_history(parse_qs(parsed.query).get("scope", ["all"])[0])
 
         if parsed.path == "/api/fiidii":
             return self.serve_fiidii(parse_qs(parsed.query).get("scope", ["all"])[0])
@@ -273,35 +259,20 @@ class NSEProxyHandler(SimpleHTTPRequestHandler):
 
 
 def fetch_fiidii(scope):
-    """Fetch the latest cash figures and add them to the saved history."""
+    """Fetch the latest cash figures."""
     req = urllib.request.Request(FIIDII_URLS[scope], headers={**HEADERS, "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         body = resp.read()
         if resp.headers.get("Content-Encoding", "").lower() == "gzip":
             body = gzip.decompress(body)
-    rows = json.loads(body)
-    try:
-        fiidii_history.record(scope, rows)
-    except Exception as e:
-        print(f"FII/DII history not saved: {e}")
+    # Rejects a non-JSON page before it reaches the browser
+    json.loads(body)
     return body
-
-
-def record_fiidii_periodically():
-    # Lets a running server capture each session even when nobody opens the page
-    while True:
-        for scope in FIIDII_URLS:
-            try:
-                fetch_fiidii(scope)
-            except Exception as e:
-                print(f"FII/DII {scope} fetch failed: {e}")
-        time.sleep(3 * 60 * 60)
 
 
 def main():
     url = f"http://{HOST}:{PORT}/"
     server = ThreadingHTTPServer((HOST, PORT), NSEProxyHandler)
-    threading.Thread(target=record_fiidii_periodically, daemon=True).start()
     print(f"Kastbhanjan Capital NSE Terminal running at {url}")
     print("Press Ctrl+C to stop.")
 

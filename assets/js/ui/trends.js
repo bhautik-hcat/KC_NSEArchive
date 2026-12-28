@@ -13,14 +13,10 @@ const TREND_CHARTS = {
   trendStockFut: {
     view: 'participants', kind: 'line', zero: true, format: v => fmtNum(v, 0),
     series: [{ key: 'fiiStock', label: 'FII', color: 'gold' }, { key: 'diiStock', label: 'DII', color: 'text' }]
-  },
-  trendCash: {
-    view: 'cash', kind: 'line', zero: true, format: v => `${v > 0 ? '+' : ''}${fmtNum(v)} Cr`,
-    series: [{ key: 'fiiNet', label: 'FII', color: 'gold' }, { key: 'diiNet', label: 'DII', color: 'text' }]
   }
 };
-const trendData = { stock: [], participants: [], cash: [] };
-const trendMessage = { stock: 'Awaiting history...', participants: 'Awaiting history...', cash: 'No saved sessions yet.' };
+const trendData = { stock: [], participants: [] };
+const trendMessage = { stock: 'Awaiting history...', participants: 'Awaiting history...' };
 
 async function fetchHistory(view, params) {
   const res = await fetch(`/api/history/${view}?${new URLSearchParams(params)}`);

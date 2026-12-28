@@ -78,7 +78,7 @@ function bindEvents() {
   bindSymbolSearch();
   bindIndustryEvents();
   // Fixed layout stops these tables from resizing when a page has longer text
-  ['indicesTableBody', 'valuationBody', 'sectorStocksBody', 'screenerTableBody', 'dealsTableBody', 'foBuildupBody', 'cashHistoryBody']
+  ['indicesTableBody', 'valuationBody', 'sectorStocksBody', 'screenerTableBody', 'dealsTableBody', 'foBuildupBody']
     .forEach(id => document.getElementById(id).closest('table').classList.add('paged-table'));
 
   document.querySelectorAll('.preset-btn').forEach(btn => {
@@ -205,8 +205,6 @@ function bindEvents() {
     goToDealsPage(1);
   });
 
-  document.getElementById('cashHistoryPrev').addEventListener('click', () => goToCashHistoryPage(cashHistoryState.page - 1));
-  document.getElementById('cashHistoryNext').addEventListener('click', () => goToCashHistoryPage(cashHistoryState.page + 1));
   bindFoEvents();
   bindSectorEvents();
   bindSectorStockEvents();
