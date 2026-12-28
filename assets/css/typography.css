@@ -1,0 +1,63 @@
+/* The :root prefix outranks the single-class utilities that Tailwind CDN injects later */
+:root {
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-data: 'IBM Plex Mono', monospace;
+}
+
+/* Headings: DM Serif Display ships only weight 400 */
+:root .font-serif { font-weight: 400; }
+:root h1.font-serif { font-size: 2.25rem; }
+:root h2.font-serif { font-size: 1.625rem; line-height: 1.25; }
+:root h3.font-serif {
+  font-family: var(--font-ui);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (min-width: 640px) {
+  :root h1.font-serif { font-size: 2.5rem; }
+  :root h2.font-serif { font-size: 1.875rem; }
+}
+
+/* Controls and table names use the UI face; dates and ticker values stay monospaced */
+:root :is(button, input, select, label, nav, nav a, th) { font-family: var(--font-ui); }
+:root input[type="date"],
+:root #liveTickerTrack button { font-family: var(--font-data); }
+:root #liveTickerTrack { font-weight: 500; }
+
+:root #sidebarRail nav {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+/* Tables */
+:root thead th {
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+:root tbody td { font-size: 0.8125rem; }
+:root tbody td:not(.font-semibold) { font-weight: 500; }
+:root :is(#screenerTableBody, #sectorStocksBody) td:first-child,
+:root #dealsTableBody td:nth-child(-n + 3),
+:root tbody td button {
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+/* Fixed-width columns: wrap long text instead of cutting it off */
+:root .paged-table :is(th, td) { padding-inline: 0.375rem; }
+:root .paged-table tbody td.whitespace-nowrap,
+:root .paged-table th .sort-btn { white-space: normal; }
+:root .paged-table tbody td:not(.text-right) { overflow-wrap: anywhere; }
+:root #screenerScroll .paged-table { min-width: 68rem; }
+
+/* Minimum sizes */
+:root .text-\[9px\] { font-size: 0.625rem; }
+:root #sidebarRail .text-\[10px\],
+:root tbody td .text-\[10px\] { font-size: 0.6875rem; }
+
+/* Descriptions */
+:root p.leading-relaxed,
+:root footer p.max-w-4xl { font-size: 0.8125rem; }
+:root p.text-sm { font-size: 0.875rem; }

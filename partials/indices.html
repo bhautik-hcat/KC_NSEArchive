@@ -1,0 +1,173 @@
+<!-- =====================================================================
+     4. SECTION 01: NSE BENCHMARK & SECTORAL INDICES (ind_close_all)
+====================================================================== -->
+<section id="nse-indices" class="py-14 sm:py-16 border-b border-white/[0.08]">
+  <div class="editorial-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold-400 block mb-1.5">
+          01 // ind_close_all_{DDMMYYYY}.csv
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+          NSE Benchmark &amp; Sectoral Indices
+        </h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <input id="indexSearchInput" type="text" placeholder="Filter index (e.g. Nifty Bank)..." class="px-3 py-1.5 rounded-sm bg-surface border border-white/[0.12] font-mono text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-400 w-56" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Real Indices Table -->
+      <div class="lg:col-span-8 bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+        <div id="indicesScroll" class="overflow-x-auto max-h-[380px] overflow-y-auto minimal-scroll">
+          <table class="w-full text-left border-collapse font-mono text-xs">
+            <thead class="sticky top-0 bg-elevated border-b border-white/[0.08] text-[10px] uppercase text-ivory/55">
+              <tr>
+                <th class="py-3 px-4"><button type="button" class="sort-btn" data-index-sort="name">Index Name</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-index-sort="close">Close</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-index-sort="changePct">Chg %</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-index-sort="pe">P/E</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-index-sort="pb">P/B</button></th>
+                <th class="py-3 px-4 text-right"><button type="button" class="sort-btn" data-index-sort="divYield">Div Yield</button></th>
+              </tr>
+            </thead>
+            <tbody id="indicesTableBody" class="divide-y divide-white/[0.06]">
+              <tr><td colspan="6" class="py-8 text-center text-ivory/50">Awaiting NSE index report...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+          <span id="indicesRange" aria-live="polite">0 rows</span>
+          <label class="flex items-center gap-2">Rows per page
+            <select id="indicesPageSize" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1">
+              <option>5</option>
+              <option selected>10</option>
+              <option>20</option>
+              <option>50</option>
+              <option>100</option>
+            </select>
+          </label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="indicesPrev" class="page-btn" disabled>&lsaquo; Prev</button>
+            <span id="indicesPage" class="px-1">Page 1 of 1</span>
+            <button type="button" id="indicesNext" class="page-btn" disabled>Next &rsaquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Real Index Daily Return Bar Chart (HTML5 Canvas) -->
+      <div class="lg:col-span-4 bento-card border border-white/[0.08] bg-surface rounded-sm p-5">
+        <div class="pb-3 border-b border-white/[0.08] flex items-center justify-between">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-gold-400">Daily Performance</span>
+            <h3 class="font-serif text-xl font-semibold text-ivory">Key Indices (% Chg)</h3>
+          </div>
+          <span class="font-mono text-[10px] text-ivory/45">EOD</span>
+        </div>
+        <div class="mt-4 h-[290px] w-full relative">
+          <canvas id="indicesChartCanvas" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sector Heatmap -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm p-5 mt-6 space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 class="font-serif text-xl font-semibold text-ivory">Sector Heatmap</h3>
+        <span id="sectorSummary" class="font-mono text-[11px] text-ivory/50">—</span>
+      </div>
+      <ul id="sectorHeatmap" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 font-mono">
+        <li class="col-span-full text-xs text-ivory/50">Awaiting NSE index report...</li>
+      </ul>
+      <p class="font-mono text-[11px] text-ivory/50">Click a sector to list its stocks.</p>
+
+      <div id="sectorStocks" class="hidden border border-white/[0.08] rounded-sm overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+          <span><strong id="sectorStocksTitle" class="text-gold-400"></strong> <span id="sectorStocksCount"></span></span>
+          <button type="button" id="sectorStocksClose" class="page-btn">Close ✕</button>
+        </div>
+        <div class="overflow-x-auto minimal-scroll">
+          <table class="w-full border-collapse font-mono text-xs text-right">
+            <thead class="bg-elevated text-[10px] uppercase text-ivory/55">
+              <tr>
+                <th class="py-3 px-3 text-left"><button type="button" class="sort-btn" data-sector-stock-sort="symbol">Symbol</button></th>
+                <th class="py-3 px-3 text-left"><button type="button" class="sort-btn" data-sector-stock-sort="series">Series</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-stock-sort="close">Close (₹)</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-stock-sort="changePct">Chg %</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-stock-sort="avg">VWAP (₹)</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-stock-sort="volume">Volume</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-stock-sort="turnoverCr">Turnover (₹ Cr)</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-stock-sort="delivPer">Deliv %</button></th>
+              </tr>
+            </thead>
+            <tbody id="sectorStocksBody" class="divide-y divide-white/[0.06]"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+          <span id="sectorStocksRange" aria-live="polite">0 rows</span>
+          <label class="flex items-center gap-2">Rows per page
+            <select id="sectorStocksPageSize" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1">
+              <option selected>10</option>
+              <option>20</option>
+              <option>50</option>
+            </select>
+          </label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="sectorStocksPrev" class="page-btn" disabled>&lsaquo; Prev</button>
+            <span id="sectorStocksPage" class="px-1">Page 1 of 1</span>
+            <button type="button" id="sectorStocksNext" class="page-btn" disabled>Next &rsaquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Index Valuation Ranking -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden mt-6">
+      <div class="px-4 py-3 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-ivory">Index Valuation</h3>
+          <span class="font-mono text-[11px] text-ivory/50">Click a column to rank by it.</span>
+        </div>
+        <div role="group" aria-label="Indices to rank" class="inline-flex gap-1.5 font-mono text-[11px]">
+          <button type="button" data-valuation-universe="sectors" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Sectors</button>
+          <button type="button" data-valuation-universe="all" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">All indices</button>
+        </div>
+      </div>
+      <div id="valuationScroll" class="overflow-x-auto max-h-[380px] overflow-y-auto minimal-scroll">
+        <table class="w-full text-left border-collapse font-mono text-xs">
+          <thead class="sticky top-0 bg-elevated text-[10px] uppercase text-ivory/55">
+            <tr>
+              <th class="py-3 px-3">Rank</th>
+              <th class="py-3 px-3 w-[32%]"><button type="button" class="sort-btn" data-valuation-sort="name">Index</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-valuation-sort="changePct">Chg %</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-valuation-sort="pe">P/E</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-valuation-sort="pb">P/B</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-valuation-sort="divYield">Div Yield</button></th>
+            </tr>
+          </thead>
+          <tbody id="valuationBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="6" class="py-8 text-center text-ivory/50">Awaiting NSE index report...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+        <span id="valuationRange" aria-live="polite">0 rows</span>
+        <label class="flex items-center gap-2">Rows per page
+          <select id="valuationPageSize" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+        </label>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="valuationPrev" class="page-btn" disabled>&lsaquo; Prev</button>
+          <span id="valuationPage" class="px-1">Page 1 of 1</span>
+          <button type="button" id="valuationNext" class="page-btn" disabled>Next &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

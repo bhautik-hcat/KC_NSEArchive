@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KASTBHANJAN CAPITAL | NSE Report Viewer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #F3F6FA; --surface: #FFFFFF; --elevated: #EAF0F6;
+      --border: rgba(30, 48, 75, 0.10); --text: #172438; --gold: #159AB4;
+    }
+    html.dark {
+      --canvas: #0B1120; --surface: #101A2B; --elevated: #172438;
+      --border: rgba(148, 177, 210, 0.13); --text: #E8F0FA; --gold: #36C5D0;
+    }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    ::selection { background: rgba(54, 197, 208, 0.25); color: var(--text); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--text); font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    main { max-width: 86rem; margin: 0 auto; padding: 1.5rem 1rem; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 2.25rem; margin: 0.75rem 0 1rem; }
+    .mono, table { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+    nav, input, select, button, th { font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 12px; font-weight: 500; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    nav a, button, input, select {
+      padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 2px;
+      background: var(--surface); color: var(--text);
+    }
+    nav a[aria-current="page"] { background: var(--gold); border-color: var(--gold); color: var(--canvas); font-weight: 600; }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    input { width: 16rem; max-width: 100%; }
+    .note { font-size: 11px; opacity: 0.65; margin: 0 0 0.75rem; }
+    .table-wrap { overflow: auto; max-height: 65vh; border: 1px solid var(--border); background: var(--surface); margin-bottom: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th, td { padding: 0.55rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { position: sticky; top: 0; background: var(--elevated); font-size: 11px; text-transform: uppercase; }
+    th button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-transform: uppercase; }
+    th button:hover { color: var(--gold); }
+    th button::after { content: ' \2195'; opacity: 0.35; }
+    th[aria-sort="ascending"] button::after { content: ' \25B2'; opacity: 1; color: var(--gold); }
+    th[aria-sort="descending"] button::after { content: ' \25BC'; opacity: 1; color: var(--gold); }
+    tbody tr:hover { background: var(--canvas); }
+    .num { text-align: right; }
+    .empty { text-align: center; padding: 2.5rem; opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="mono" href="../index.html">&larr; Back to Terminal</a>
+    <h1 id="title">NSE Report</h1>
+
+    <div class="bar">
+      <nav id="tabs" class="group" aria-label="NSE reports"></nav>
+      <a id="downloadLink" class="mono" target="_blank" rel="noopener noreferrer">Download original CSV</a>
+    </div>
+
+    <div class="bar">
+      <input id="searchInput" type="search" placeholder="Search all columns..." aria-label="Search all columns" />
+      <label class="mono group">Rows per page
+        <select id="pageSizeSelect">
+          <option>5</option>
+          <option selected>10</option>
+          <option>20</option>
+          <option>50</option>
+          <option>100</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="preamble" class="note mono"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="bar">
+      <span id="rangeLabel" class="mono" aria-live="polite"></span>
+      <div class="group">
+        <button type="button" id="firstBtn">&laquo; First</button>
+        <button type="button" id="prevBtn">&lsaquo; Prev</button>
+        <span id="pageLabel" class="mono"></span>
+        <button type="button" id="nextBtn">Next &rsaquo;</button>
+        <button type="button" id="lastBtn">Last &raquo;</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const REPORTS = {
+      bhavcopy: { label: 'Bhavcopy', url: d => `https://archives.nseindia.com/products/content/sec_bhavdata_full_${d}.csv` },
+      indices: { label: 'Indices', url: d => `https://archives.nseindia.com/content/indices/ind_close_all_${d}.csv` },
+      wk52: { label: '52W High/Low', url: d => `https://archives.nseindia.com/content/CM_52_wk_High_low_${d}.csv` }
+    };
+
+    try {
+      document.documentElement.classList.toggle('dark', (localStorage.getItem('kc_theme') || 'dark') === 'dark');
+    } catch (e) {}
+
+    const params = new URLSearchParams(location.search);
+    const reportKey = Object.hasOwn(REPORTS, params.get('report')) ? params.get('report') : 'bhavcopy';
+    const date = /^\d{8}$/.test(params.get('date')) ? params.get('date') : '';
+
+    const state = { headers: [], types: [], rows: [], filtered: [], query: '', sortCol: -1, sortDir: 1, page: 1, pageSize: 10 };
+    const $ = id => document.getElementById(id);
+
+    function splitRow(line) {
+      const cols = [];
+      let cur = '';
+      let inQuotes = false;
+      for (const ch of line) {
+        if (ch === '"') inQuotes = !inQuotes;
+        else if (ch === ',' && !inQuotes) { cols.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      cols.push(cur.trim());
+      return cols;
+    }
+
+    function parseReport(text) {
+      const lines = text.split(/\r\n|\r|\n/).filter(l => l.trim());
+      // The 52W file carries disclaimer lines above its header row
+      const headerIdx = lines.findIndex(l => ['SYMBOL', 'INDEX NAME'].includes(splitRow(l)[0].toUpperCase()));
+      if (headerIdx < 0) return null;
+      return {
+        preamble: lines.slice(0, headerIdx).map(l => splitRow(l).join(' ').trim()).join(' '),
+        headers: splitRow(lines[headerIdx]),
+        rows: lines.slice(headerIdx + 1).map(splitRow)
+      };
+    }
+
+    const isBlank = v => !v || v === '-' || v === 'NA';
+
+    function toNumber(value) {
+      return Number(value.replace(/,/g, ''));
+    }
+
+    // Accepts 24-Dec-2026 and 24-12-2026
+    function toTime(value) {
+      const m = /^(\d{1,2})-([A-Za-z]{3}|\d{2})-(\d{4})$/.exec(value);
+      if (!m) return NaN;
+      return /\d/.test(m[2]) ? new Date(m[3], m[2] - 1, m[1]).getTime() : Date.parse(`${m[1]} ${m[2]} ${m[3]}`);
+    }
+
+    function columnType(col) {
+      const values = state.rows.map(r => r[col]).filter(v => !isBlank(v));
+      if (!values.length) return 'text';
+      if (values.every(v => !isNaN(toNumber(v)))) return 'num';
+      return values.every(v => !isNaN(toTime(v))) ? 'date' : 'text';
+    }
+
+    function compareRows(a, b) {
+      const col = state.sortCol;
+      const x = a[col];
+      const y = b[col];
+      // Blank values stay at the bottom in both directions
+      if (isBlank(x) || isBlank(y)) return isBlank(x) - isBlank(y);
+      if (state.types[col] === 'num') return state.sortDir * (toNumber(x) - toNumber(y));
+      if (state.types[col] === 'date') return state.sortDir * (toTime(x) - toTime(y));
+      return state.sortDir * x.localeCompare(y);
+    }
+
+    function applyView() {
+      const q = state.query;
+      state.filtered = q ? state.rows.filter(r => r.some(v => v.toLowerCase().includes(q))) : [...state.rows];
+      if (state.sortCol >= 0) state.filtered.sort(compareRows);
+      goToPage(1);
+    }
+
+    function sortBy(col) {
+      const firstDir = state.types[col] === 'text' ? 1 : -1;
+      state.sortDir = state.sortCol === col ? -state.sortDir : firstDir;
+      state.sortCol = col;
+      [...$('tableHead').querySelectorAll('th')].forEach((th, i) => {
+        th.setAttribute('aria-sort', i !== col ? 'none' : (state.sortDir === 1 ? 'ascending' : 'descending'));
+      });
+      applyView();
+    }
+
+    function makeCell(tag, text, className) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (className) el.className = className;
+      return el;
+    }
+
+    function showMessage(message) {
+      const row = document.createElement('tr');
+      const cell = makeCell('td', message, 'empty');
+      cell.colSpan = state.headers.length || 1;
+      row.append(cell);
+      $('tableBody').replaceChildren(row);
+    }
+
+    function render() {
+      const total = state.filtered.length;
+      const pages = Math.max(1, Math.ceil(total / state.pageSize));
+      state.page = Math.min(Math.max(1, state.page), pages);
+      const start = (state.page - 1) * state.pageSize;
+      const visible = state.filtered.slice(start, start + state.pageSize);
+
+      if (visible.length) {
+        $('tableBody').replaceChildren(...visible.map(values => {
+          const row = document.createElement('tr');
+          row.append(...state.headers.map((_, i) => makeCell('td', values[i] || '—', state.types[i] === 'num' ? 'num' : '')));
+          return row;
+        }));
+      } else {
+        showMessage('No matching rows.');
+      }
+
+      $('rangeLabel').textContent = total
+        ? `Showing ${(start + 1).toLocaleString('en-IN')}–${(start + visible.length).toLocaleString('en-IN')} of ${total.toLocaleString('en-IN')} rows`
+        : '0 rows';
+      $('pageLabel').textContent = `Page ${state.page} of ${pages}`;
+      $('firstBtn').disabled = $('prevBtn').disabled = state.page === 1;
+      $('nextBtn').disabled = $('lastBtn').disabled = state.page === pages;
+      document.querySelector('.table-wrap').scrollTop = 0;
+    }
+
+    function goToPage(page) {
+      state.page = page;
+      render();
+    }
+
+    $('firstBtn').addEventListener('click', () => goToPage(1));
+    $('prevBtn').addEventListener('click', () => goToPage(state.page - 1));
+    $('nextBtn').addEventListener('click', () => goToPage(state.page + 1));
+    $('lastBtn').addEventListener('click', () => goToPage(Infinity));
+
+    $('pageSizeSelect').addEventListener('change', e => {
+      state.pageSize = Number(e.target.value);
+      goToPage(1);
+    });
+
+    $('searchInput').addEventListener('input', e => {
+      state.query = e.target.value.trim().toLowerCase();
+      applyView();
+    });
+
+    async function loadReport() {
+      const report = REPORTS[reportKey];
+      $('title').textContent = date
+        ? `${report.label} • ${date.slice(0, 2)}-${date.slice(2, 4)}-${date.slice(4)}`
+        : report.label;
+
+      for (const [key, { label }] of Object.entries(REPORTS)) {
+        const link = makeCell('a', label);
+        link.href = `?report=${key}&date=${date}`;
+        if (key === reportKey) link.setAttribute('aria-current', 'page');
+        $('tabs').append(link);
+      }
+
+      render();
+      if (!date) return showMessage('No trading date supplied. Open a report from the terminal page.');
+
+      const sourceUrl = report.url(date);
+      $('downloadLink').href = sourceUrl;
+      showMessage('Loading report...');
+
+      try {
+        const res = await fetch(`/api/nse?url=${encodeURIComponent(sourceUrl)}`);
+        if (!res.ok) throw new Error(await res.text());
+        const data = parseReport(await res.text());
+        if (!data) throw new Error('Unrecognized CSV format.');
+
+        state.headers = data.headers;
+        state.rows = data.rows;
+        state.types = data.headers.map((_, i) => columnType(i));
+
+        $('preamble').textContent = data.preamble;
+        const headRow = document.createElement('tr');
+        headRow.append(...data.headers.map((h, i) => {
+          const th = makeCell('th', '', state.types[i] === 'num' ? 'num' : '');
+          const button = makeCell('button', h);
+          button.type = 'button';
+          button.addEventListener('click', () => sortBy(i));
+          th.setAttribute('aria-sort', 'none');
+          th.append(button);
+          return th;
+        }));
+        $('tableHead').replaceChildren(headRow);
+        applyView();
+      } catch (err) {
+        showMessage(`Could not load report. Make sure the local server is running. (${err.message.slice(0, 200)})`);
+      }
+    }
+
+    loadReport();
+  </script>
+</body>
+</html>

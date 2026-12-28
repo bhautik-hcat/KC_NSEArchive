@@ -1,0 +1,125 @@
+<!-- =====================================================================
+     SECTION 06: F&O ANALYTICS (OPTION CHAIN & OI BUILD-UP)
+====================================================================== -->
+<section id="fo" class="py-14 sm:py-16 border-b border-white/[0.08]">
+  <div class="editorial-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold-400 block mb-1.5">
+          06 // F&amp;O Bhavcopy
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+          Futures &amp; Options
+        </h2>
+        <span id="foDate" class="font-mono text-[11px] text-ivory/50">—</span>
+      </div>
+      <div role="group" aria-label="F&amp;O view" class="inline-flex gap-1.5 font-mono text-[11px]">
+        <button type="button" data-fo-view="chain" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Option Chain</button>
+        <button type="button" data-fo-view="buildup" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">OI Build-up</button>
+      </div>
+    </div>
+
+    <!-- Option Chain -->
+    <div id="foChainView" class="space-y-4">
+      <div class="flex flex-wrap items-center gap-4 font-mono text-[11px] text-ivory/60">
+        <label class="flex items-center gap-2">Symbol
+          <select id="foSymbol" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1.5"></select>
+        </label>
+        <label class="flex items-center gap-2">Expiry
+          <select id="foExpiry" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1.5"></select>
+        </label>
+        <label class="flex items-center gap-2">
+          <input id="foAllStrikes" type="checkbox" /> Show all strikes
+        </label>
+      </div>
+
+      <dl id="foCards" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-3 font-mono"></dl>
+
+      <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+        <div id="foChainScroll" class="overflow-x-auto max-h-[560px] overflow-y-auto minimal-scroll">
+          <table class="w-full border-collapse font-mono text-xs text-right">
+            <thead class="sticky top-0 bg-elevated text-[10px] uppercase text-ivory/55">
+              <tr>
+                <th colspan="4" class="py-2 px-3 text-center text-crimson-400">Calls (CE)</th>
+                <th></th>
+                <th colspan="4" class="py-2 px-3 text-center text-emerald-400">Puts (PE)</th>
+              </tr>
+              <tr class="border-b border-white/[0.08]">
+                <th class="py-2 px-3 text-right">OI</th>
+                <th class="py-2 px-3 text-right">Chg OI</th>
+                <th class="py-2 px-3 text-right">Volume</th>
+                <th class="py-2 px-3 text-right">Close</th>
+                <th class="py-2 px-3 text-center text-gold-400">Strike</th>
+                <th class="py-2 px-3 text-right">Close</th>
+                <th class="py-2 px-3 text-right">Volume</th>
+                <th class="py-2 px-3 text-right">Chg OI</th>
+                <th class="py-2 px-3 text-right">OI</th>
+              </tr>
+            </thead>
+            <tbody id="foChainBody" class="divide-y divide-white/[0.06]">
+              <tr><td colspan="9" class="py-10 text-center text-ivory/50">Awaiting F&amp;O bhavcopy (requires the local server)...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2 border-t border-white/[0.08] bg-canvas font-mono text-[10px] text-ivory/50">
+          OI and volume are in contracts. Shaded cells are in-the-money. A dash under Close means the strike did not trade.
+        </div>
+      </div>
+    </div>
+
+    <!-- OI Build-up -->
+    <div id="foBuildupView" class="hidden space-y-4">
+      <div id="foSignalTabs" role="group" aria-label="Signal" class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+        <button type="button" data-fo-signal="" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">All</button>
+        <button type="button" data-fo-signal="Long build-up" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Long build-up</button>
+        <button type="button" data-fo-signal="Short build-up" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Short build-up</button>
+        <button type="button" data-fo-signal="Short covering" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Short covering</button>
+        <button type="button" data-fo-signal="Long unwinding" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Long unwinding</button>
+      </div>
+
+      <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-white/[0.08] bg-canvas font-mono text-[11px] text-ivory/60">
+          Price change is the near-month future; OI covers all futures expiries. Click a symbol for its option chain.
+        </div>
+        <div id="foBuildupScroll" class="overflow-x-auto max-h-[500px] overflow-y-auto minimal-scroll">
+          <table class="w-full text-left border-collapse font-mono text-xs">
+            <thead class="sticky top-0 bg-elevated border-b border-white/[0.08] text-[10px] uppercase text-ivory/55">
+              <tr>
+                <th class="py-3 px-4"><button type="button" class="sort-btn" data-fo-sort="symbol">Symbol</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-fo-sort="close">Fut Close (₹)</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-fo-sort="priceChangePct">Price Chg %</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-fo-sort="oi">Fut OI</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-fo-sort="oiChange">OI Chg</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-fo-sort="oiChangePct">OI Chg %</button></th>
+                <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-fo-sort="pcr">PCR</button></th>
+                <th class="py-3 px-4"><button type="button" class="sort-btn" data-fo-sort="signal">Signal</button></th>
+              </tr>
+            </thead>
+            <tbody id="foBuildupBody" class="divide-y divide-white/[0.06]">
+              <tr><td colspan="8" class="py-10 text-center text-ivory/50">Awaiting F&amp;O bhavcopy...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+          <span id="foRangeLabel" aria-live="polite">0 rows</span>
+          <label class="flex items-center gap-2">Rows per page
+            <select id="foPageSize" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1">
+              <option>5</option>
+              <option selected>10</option>
+              <option>20</option>
+              <option>50</option>
+              <option>100</option>
+            </select>
+          </label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="foPrevBtn" class="page-btn" disabled>&lsaquo; Prev</button>
+            <span id="foPageLabel" class="px-1">Page 1 of 1</span>
+            <button type="button" id="foNextBtn" class="page-btn" disabled>Next &rsaquo;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

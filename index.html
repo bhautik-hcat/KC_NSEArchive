@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KASTBHANJAN CAPITAL | Live NSE Archives Equity Terminal</title>
+
+  <!-- Google Fonts: DM Serif Display (headings), IBM Plex Sans (UI), IBM Plex Mono (data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/layouts.css" />
+  <link rel="stylesheet" href="assets/css/typography.css" />
+</head>
+<body class="antialiased">
+
+  <div id="pageLoader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 px-6 text-center font-mono text-xs text-ivory">
+    <span class="loader-spinner animate-spin" aria-hidden="true"></span>
+    <p id="pageLoaderText" role="status">Loading NSE data...</p>
+  </div>
+
+  <div data-include="partials/header.html"></div>
+
+  <!-- APP SHELL (SIDEBAR + WORKSPACE) -->
+  <div id="appShell">
+    <div data-include="partials/sidebar.html"></div>
+
+    <main id="mainWorkspace">
+      <div data-include="partials/sync-panel.html"></div>
+      <div data-include="partials/indices.html"></div>
+      <div data-include="partials/security.html"></div>
+      <div data-include="partials/screener.html"></div>
+      <div data-include="partials/fii-dii.html"></div>
+      <div data-include="partials/deals.html"></div>
+      <div data-include="partials/fo.html"></div>
+      <div data-include="partials/footer.html"></div>
+    </main>
+  </div>
+
+  <div data-include="partials/stock-drawer.html"></div>
+
+  <!-- Classic scripts share one global scope, so load order matters -->
+  <script src="assets/js/include.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/csv.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui/theme-layout.js"></script>
+  <script src="assets/js/ui/status.js"></script>
+  <script src="assets/js/ui/market.js"></script>
+  <script src="assets/js/ui/indices.js"></script>
+  <script src="assets/js/ui/sectors.js"></script>
+  <script src="assets/js/ui/security.js"></script>
+  <script src="assets/js/ui/stock-details.js"></script>
+  <script src="assets/js/ui/screener.js"></script>
+  <script src="assets/js/ui/industry.js"></script>
+  <script src="assets/js/ui/stock-drawer.js"></script>
+  <script src="assets/js/ui/fii-dii.js"></script>
+  <script src="assets/js/ui/cash-history.js"></script>
+  <script src="assets/js/ui/fii-stats.js"></script>
+  <script src="assets/js/ui/deals.js"></script>
+  <script src="assets/js/ui/fo.js"></script>
+  <script src="assets/js/ui/trends.js"></script>
+  <script src="assets/js/ui/upload.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

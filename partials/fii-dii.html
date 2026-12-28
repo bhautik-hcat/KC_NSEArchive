@@ -1,0 +1,173 @@
+<!-- =====================================================================
+     SECTION 04: FII / DII ACTIVITY (CASH MARKET + DERIVATIVES)
+====================================================================== -->
+<section id="fii-dii" class="py-14 sm:py-16 border-b border-white/[0.08]">
+  <div class="editorial-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+    <div>
+      <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold-400 block mb-1.5">
+        04 // Institutional Activity
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+        FII &amp; DII Flows
+      </h2>
+    </div>
+
+    <!-- Cash Market -->
+    <div class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-ivory">Cash Market (₹ Crore)</h3>
+          <span id="fiiDiiCashDate" class="font-mono text-[11px] text-ivory/50">—</span>
+        </div>
+        <div role="group" aria-label="Exchange coverage" class="inline-flex gap-1.5 font-mono text-[11px]">
+          <button type="button" data-fiidii-scope="all" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">NSE + BSE + MSEI</button>
+          <button type="button" data-fiidii-scope="nse" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">NSE only</button>
+        </div>
+      </div>
+      <div id="fiiDiiCashCards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <p class="font-mono text-xs text-ivory/50">Awaiting NSE data (requires the local server)...</p>
+      </div>
+    </div>
+
+    <!-- Saved Cash Market History -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+      <div class="px-4 py-3 border-b border-white/[0.08]">
+        <h3 class="font-serif text-xl font-semibold text-ivory">Cash Flow History (₹ Crore)</h3>
+        <span id="cashHistorySummary" class="font-mono text-[11px] text-ivory/50">—</span>
+      </div>
+      <figure class="p-4 border-b border-white/[0.08] font-mono">
+        <figcaption class="text-[11px] mb-2">
+          <span class="text-ivory/55 block">Net buy or sell. <span class="text-gold-400 font-semibold">FII in teal</span>, DII in the text colour.</span>
+          <span id="trendCashReadout" class="text-ivory" aria-live="polite">—</span>
+        </figcaption>
+        <canvas id="trendCash" class="w-full h-44 block" role="img" aria-label="FII and DII net cash flows by saved session"></canvas>
+      </figure>
+      <div class="overflow-x-auto minimal-scroll">
+        <table class="w-full border-collapse font-mono text-xs text-right">
+          <thead class="bg-elevated text-[10px] uppercase text-ivory/55">
+            <tr>
+              <th class="py-3 px-3 text-left">Session</th>
+              <th class="py-3 px-3 text-right">FII Bought</th>
+              <th class="py-3 px-3 text-right">FII Sold</th>
+              <th class="py-3 px-3 text-right text-gold-400">FII Net</th>
+              <th class="py-3 px-3 text-right">DII Bought</th>
+              <th class="py-3 px-3 text-right">DII Sold</th>
+              <th class="py-3 px-3 text-right text-gold-400">DII Net</th>
+            </tr>
+          </thead>
+          <tbody id="cashHistoryBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="7" class="py-8 text-center text-ivory/50">Awaiting saved history (requires the local server)...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+        <span>Only sessions saved while the server was running are listed.</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="cashHistoryPrev" class="page-btn" disabled>&lsaquo; Newer</button>
+          <span id="cashHistoryPage" class="px-1">Page 1 of 1</span>
+          <button type="button" id="cashHistoryNext" class="page-btn" disabled>Older &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Derivatives -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+      <div class="px-4 py-3 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-ivory">Futures &amp; Options by Participant</h3>
+          <span id="fiiDiiFoCaption" class="font-mono text-[11px] text-ivory/50">—</span>
+        </div>
+        <div role="group" aria-label="Derivatives measure" class="inline-flex gap-1.5 font-mono text-[11px]">
+          <button type="button" data-fiidii-report="oi" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Open Interest</button>
+          <button type="button" data-fiidii-report="vol" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Day Volume</button>
+        </div>
+      </div>
+      <div class="overflow-x-auto minimal-scroll">
+        <table class="w-full text-left border-collapse font-mono text-xs">
+          <thead class="bg-elevated text-[10px] uppercase text-ivory/55">
+            <tr>
+              <th class="py-3 px-4">Net contracts (long − short)</th>
+              <th class="py-3 px-3 text-right text-gold-400">FII</th>
+              <th class="py-3 px-3 text-right text-gold-400">DII</th>
+              <th class="py-3 px-3 text-right">Pro</th>
+              <th class="py-3 px-4 text-right">Client</th>
+            </tr>
+          </thead>
+          <tbody id="fiiDiiFoBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="5" class="py-8 text-center text-ivory/50">Awaiting participant report...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FII Derivatives Statistics -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+      <div class="px-4 py-3 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-ivory">FII Derivatives Statistics</h3>
+          <span id="fiiStatsDate" class="font-mono text-[11px] text-ivory/50">—</span>
+        </div>
+        <label class="flex items-center gap-2 font-mono text-[11px] text-ivory/60">
+          <input id="fiiStatsBreakdown" type="checkbox" /> Show index breakdown
+        </label>
+      </div>
+      <div class="overflow-x-auto minimal-scroll">
+        <table class="w-full border-collapse font-mono text-xs text-right">
+          <thead class="bg-elevated text-[10px] uppercase text-ivory/55">
+            <tr>
+              <th class="py-3 px-3 text-left">Product</th>
+              <th class="py-3 px-3 text-right">Buy Contracts</th>
+              <th class="py-3 px-3 text-right">Buy ₹ Cr</th>
+              <th class="py-3 px-3 text-right">Sell Contracts</th>
+              <th class="py-3 px-3 text-right">Sell ₹ Cr</th>
+              <th class="py-3 px-3 text-right text-gold-400">Net ₹ Cr</th>
+              <th class="py-3 px-3 text-right">OI Contracts</th>
+              <th class="py-3 px-3 text-right">OI ₹ Cr</th>
+            </tr>
+          </thead>
+          <tbody id="fiiStatsBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="8" class="py-8 text-center text-ivory/50">Awaiting FII statistics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-4 py-2 border-t border-white/[0.08] bg-canvas font-mono text-[10px] text-ivory/50">
+        Option values are notional (strike × quantity), not premium paid.
+      </div>
+    </div>
+
+    <!-- Net Futures Positions Across Sessions -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-ivory">Net Futures Position Trend</h3>
+          <span class="font-mono text-[10px] text-ivory/45">
+            Long minus short contracts. <span class="text-gold-400 font-semibold">FII in teal</span>, DII in the text colour.
+          </span>
+        </div>
+        <div role="group" aria-label="Sessions for FII and DII trend" class="inline-flex gap-1.5 font-mono text-[11px]">
+          <button type="button" data-trend-view="participants" data-trend-sessions="10" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">10</button>
+          <button type="button" data-trend-view="participants" data-trend-sessions="20" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">20</button>
+          <button type="button" data-trend-view="participants" data-trend-sessions="30" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">30 sessions</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 font-mono">
+        <figure class="bg-canvas border border-white/[0.08] rounded-sm p-3">
+          <figcaption class="text-[11px] mb-2">
+            <span class="text-ivory/55 block">Index Futures</span>
+            <span id="trendIndexFutReadout" class="text-ivory" aria-live="polite">—</span>
+          </figcaption>
+          <canvas id="trendIndexFut" class="w-full h-44 block" role="img" aria-label="FII and DII net index futures by session"></canvas>
+        </figure>
+        <figure class="bg-canvas border border-white/[0.08] rounded-sm p-3">
+          <figcaption class="text-[11px] mb-2">
+            <span class="text-ivory/55 block">Stock Futures</span>
+            <span id="trendStockFutReadout" class="text-ivory" aria-live="polite">—</span>
+          </figcaption>
+          <canvas id="trendStockFut" class="w-full h-44 block" role="img" aria-label="FII and DII net stock futures by session"></canvas>
+        </figure>
+      </div>
+    </div>
+
+  </div>
+</section>

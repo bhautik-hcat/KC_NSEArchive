@@ -1,0 +1,229 @@
+<!-- =====================================================================
+     5. SECTION 02: SECURITY DEEP-DIVE TERMINAL (sec_bhavdata_full + 52W)
+====================================================================== -->
+<section id="security-terminal" class="py-14 sm:py-16 border-b border-white/[0.08]">
+  <div class="editorial-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header & Live Symbol Search -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-5">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold-400 block mb-1.5">
+          02 // sec_bhavdata_full + CM_52_wk_High_low
+        </span>
+        <div class="flex flex-wrap items-baseline gap-3">
+          <h2 id="secSymbolTitle" class="font-serif text-3xl sm:text-5xl font-semibold text-ivory">CAMS</h2>
+          <span id="secSeriesBadge" class="font-mono text-[10px] px-2 py-0.5 rounded-sm border border-gold-400/40 text-gold-400 uppercase">NSE: EQ</span>
+          <span id="secSessionDate" class="font-mono text-xs text-ivory/50">—</span>
+        </div>
+      </div>
+
+      <!-- Symbol Quick-Select & Search -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="relative">
+          <input id="symbolJumpInput" type="text" role="combobox" aria-label="NSE symbol" aria-autocomplete="list" aria-expanded="false" aria-controls="symbolSuggestions" autocomplete="off" spellcheck="false" placeholder="Type any NSE symbol (e.g. RELIANCE)..." class="px-3.5 py-2 rounded-sm bg-surface border border-white/[0.14] font-mono text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-400 w-64 uppercase" />
+          <ul id="symbolSuggestions" role="listbox" aria-label="Matching symbols" class="hidden absolute left-0 right-0 top-full z-20 mt-1 max-h-64 overflow-y-auto minimal-scroll bg-surface border border-white/[0.14] rounded-sm shadow-lg font-mono text-xs text-ivory"></ul>
+        </div>
+        <button id="symbolJumpBtn" type="button" class="px-4 py-2 rounded-sm bg-gold-400 text-canvas font-mono text-xs font-semibold uppercase tracking-wider hover:bg-gold-500 transition-colors">
+          Inspect
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Picks: most traded EQ securities of the loaded session -->
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="font-mono text-[10px] uppercase tracking-widest text-ivory/50">Top Turnover</span>
+      <div id="quickWatchlist" class="flex flex-wrap gap-1.5"></div>
+    </div>
+
+    <!-- Company Profile, Risk Metrics & Surveillance Flags -->
+    <div id="stockProfile" class="bento-card border border-white/[0.08] bg-surface rounded-sm p-5 mb-6 space-y-4">
+      <div>
+        <span id="stockCompanyName" class="font-serif text-2xl font-semibold text-ivory block">—</span>
+        <span id="stockCompanyMeta" class="font-mono text-[11px] text-ivory/50">—</span>
+      </div>
+      <dl class="grid grid-cols-2 lg:grid-cols-6 gap-3 font-mono">
+        <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+          <dt class="text-[10px] text-ivory/45 font-sans">Short Selling</dt>
+          <dd id="stockShort" class="text-sm font-semibold text-ivory mt-1">—</dd>
+          <dd id="stockShortNote" class="text-[10px] text-ivory/45">—</dd>
+        </div>
+        <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+          <dt class="text-[10px] text-ivory/45 font-sans">P/E</dt>
+          <dd id="stockPe" class="text-sm font-semibold text-ivory mt-1">—</dd>
+          <dd id="stockPeAdjusted" class="text-[10px] text-ivory/45">Adjusted —</dd>
+        </div>
+        <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+          <dt class="text-[10px] text-ivory/45 font-sans">Price Band</dt>
+          <dd id="stockBand" class="text-sm font-semibold text-ivory mt-1">—</dd>
+        </div>
+        <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+          <dt class="text-[10px] text-ivory/45 font-sans">Daily Volatility</dt>
+          <dd id="stockVolDaily" class="text-sm font-semibold text-ivory mt-1">—</dd>
+        </div>
+        <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+          <dt class="text-[10px] text-ivory/45 font-sans">Annualised Volatility</dt>
+          <dd id="stockVolAnnual" class="text-sm font-semibold text-ivory mt-1">—</dd>
+        </div>
+        <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+          <dt class="text-[10px] text-ivory/45 font-sans">F&amp;O Ban</dt>
+          <dd id="stockBan" class="text-sm font-semibold text-ivory mt-1">—</dd>
+          <dd id="stockBanDate" class="text-[10px] text-ivory/45">—</dd>
+        </div>
+      </dl>
+      <div>
+        <span class="font-mono text-[10px] uppercase tracking-widest text-ivory/45">Surveillance Flags</span>
+        <div id="stockFlags" class="flex flex-wrap gap-1.5 mt-1.5 font-mono text-[11px]">—</div>
+      </div>
+    </div>
+
+    <div class="bento-security-grid space-y-6">
+
+      <!-- Left 7 Cols: Real Bhavcopy Price & Delivery Metrics + 52-Week Range -->
+      <div class="bento-col-7 bento-card border border-white/[0.08] bg-surface rounded-sm p-6 space-y-6">
+        <!-- Headline Close & Change -->
+        <div class="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-white/[0.08]">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-ivory/45 block">Official Close Price</span>
+            <div class="flex items-baseline gap-3 mt-1 font-mono">
+              <span id="secClosePrice" class="text-3xl sm:text-4xl font-semibold text-ivory">—</span>
+              <span id="secChangeBadge" class="text-sm font-semibold text-ivory/60">—</span>
+            </div>
+          </div>
+          <div class="text-right font-mono">
+            <span class="text-[10px] uppercase tracking-widest text-gold-400 block">Session VWAP (AVG_PRICE)</span>
+            <span id="secAvgPrice" class="text-xl font-semibold text-gold-400 mt-1 block">—</span>
+          </div>
+        </div>
+
+        <!-- 10 Authentic NSE Bhavcopy Fields -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 font-mono">
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">Prev Close</span>
+            <span id="secPrevClose" class="text-sm font-semibold text-ivory mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">Open</span>
+            <span id="secOpen" class="text-sm font-semibold text-ivory mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">High</span>
+            <span id="secHigh" class="text-sm font-semibold text-emerald-400 mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">Low</span>
+            <span id="secLow" class="text-sm font-semibold text-crimson-400 mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">Last Traded</span>
+            <span id="secLast" class="text-sm font-semibold text-ivory mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">Volume (Shares)</span>
+            <span id="secVolume" class="text-sm font-semibold text-ivory mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">Turnover (₹ Cr)</span>
+            <span id="secTurnover" class="text-sm font-semibold text-gold-400 mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">No. of Trades</span>
+            <span id="secTrades" class="text-sm font-semibold text-ivory mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-white/[0.06] rounded-sm p-3">
+            <span class="text-[10px] text-ivory/45 block font-sans">Deliverable Qty</span>
+            <span id="secDelivQty" class="text-sm font-semibold text-ivory mt-1 block">—</span>
+          </div>
+          <div class="bg-canvas border border-gold-400/35 rounded-sm p-3">
+            <span class="text-[10px] text-gold-400 block font-sans">Delivery %</span>
+            <span id="secDelivPer" class="text-sm font-semibold text-gold-400 mt-1 block">—</span>
+          </div>
+        </div>
+
+        <!-- Real 52-Week High / Low Band (Populated from CM_52_wk_High_low CSV) -->
+        <div id="sec52wContainer" class="bg-canvas border border-white/[0.08] rounded-sm p-4">
+          <div class="flex items-center justify-between text-xs font-mono mb-2.5">
+            <div>
+              <span class="text-ivory/45 block text-[10px] uppercase">52-Week Low</span>
+              <span id="sec52wLow" class="text-ivory font-semibold">—</span>
+              <span id="sec52wLowDate" class="block text-[10px] text-ivory/45"></span>
+            </div>
+            <div class="text-center">
+              <span id="sec52wPosLabel" class="text-gold-400 block text-[10px] uppercase">52-Week Band Position</span>
+              <span id="sec52wCloseRef" class="text-ivory font-semibold">—</span>
+            </div>
+            <div class="text-right">
+              <span class="text-ivory/45 block text-[10px] uppercase">52-Week High</span>
+              <span id="sec52wHigh" class="text-gold-400 font-semibold">—</span>
+              <span id="sec52wHighDate" class="block text-[10px] text-ivory/45"></span>
+            </div>
+          </div>
+          <div class="relative w-full h-2 bg-elevated rounded-sm border border-white/[0.08]">
+            <div id="sec52wFill" class="h-full bg-gold-400 transition-all duration-300" style="width: 0%"></div>
+            <div id="sec52wPin" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-sm bg-gold-400 border-2 border-canvas transition-all duration-300" style="left: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Real Session OHLC + VWAP Candle & Delivery Breakdown Canvas -->
+      <div class="bento-col-5 bento-card border border-white/[0.08] bg-surface rounded-sm p-6 space-y-5">
+        <div class="pb-3 border-b border-white/[0.08]">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold-400">Session Structure (EOD)</span>
+          <h3 class="font-serif text-2xl font-semibold text-ivory mt-0.5">OHLC Range, VWAP &amp; Delivery</h3>
+        </div>
+
+        <!-- Real Session OHLC Candlestick + VWAP Canvas -->
+        <div class="h-[190px] w-full bg-canvas border border-white/[0.08] rounded-sm p-3 relative">
+          <canvas id="sessionCandleCanvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- Real Delivery vs Intraday Volume Split -->
+        <div class="bg-canvas border border-white/[0.08] rounded-sm p-4 space-y-3 font-mono text-xs">
+          <div class="flex justify-between items-center">
+            <span class="text-ivory/60 uppercase text-[10px]">Delivery vs. Non-Delivery Split</span>
+            <span id="delivSplitRatio" class="text-gold-400 font-semibold">—</span>
+          </div>
+          <div class="w-full h-2.5 bg-elevated flex overflow-hidden rounded-sm">
+            <div id="delivBarFill" class="h-full bg-gold-400 transition-all duration-300" style="width: 0%"></div>
+            <div id="intradayBarFill" class="h-full bg-ivory/25 transition-all duration-300" style="width: 100%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-ivory/55">
+            <span>Deliverable: <strong id="delivShareCount" class="text-ivory">—</strong></span>
+            <span>Intraday / Speculative: <strong id="intradayShareCount" class="text-ivory">—</strong></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Multi-Session Price & Delivery Trend -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm p-5 mt-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-ivory">Price &amp; Delivery Trend</h3>
+          <span class="font-mono text-[10px] text-ivory/45">Closing prices are not adjusted for splits or bonuses.</span>
+        </div>
+        <div role="group" aria-label="Sessions for stock trend" class="inline-flex gap-1.5 font-mono text-[11px]">
+          <button type="button" data-trend-view="stock" data-trend-sessions="10" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">10</button>
+          <button type="button" data-trend-view="stock" data-trend-sessions="20" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">20</button>
+          <button type="button" data-trend-view="stock" data-trend-sessions="30" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">30 sessions</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 font-mono">
+        <figure class="bg-canvas border border-white/[0.08] rounded-sm p-3">
+          <figcaption class="flex flex-wrap justify-between gap-2 text-[11px] mb-2">
+            <span class="text-ivory/55">Close</span>
+            <span id="trendPriceReadout" class="text-ivory" aria-live="polite">—</span>
+          </figcaption>
+          <canvas id="trendPrice" class="w-full h-44 block" role="img" aria-label="Closing price by session"></canvas>
+        </figure>
+        <figure class="bg-canvas border border-white/[0.08] rounded-sm p-3">
+          <figcaption class="flex flex-wrap justify-between gap-2 text-[11px] mb-2">
+            <span class="text-ivory/55">Delivery %</span>
+            <span id="trendDeliveryReadout" class="text-ivory" aria-live="polite">—</span>
+          </figcaption>
+          <canvas id="trendDelivery" class="w-full h-44 block" role="img" aria-label="Delivery percentage by session"></canvas>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

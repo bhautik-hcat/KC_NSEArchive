@@ -1,0 +1,52 @@
+<!-- =====================================================================
+     STICKY HEADER: TICKER MARQUEE + BRAND + TRADING DATE CONTROLS
+====================================================================== -->
+<header class="sticky top-0 z-40 bg-canvas border-b border-white/[0.08]">
+<div class="bg-canvas border-b border-white/[0.08] text-xs h-8 overflow-hidden">
+  <div class="flex items-center h-full">
+    <div class="bg-canvas px-3.5 sm:px-5 py-0.5 border-r border-white/[0.08] flex items-center gap-2 shrink-0 z-10">
+      <span id="tickerPulseDot" class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+      <span id="tickerDateBadge" class="font-mono uppercase tracking-[0.16em] text-[10px] text-gold-400 font-semibold">NSE EOD Feed</span>
+    </div>
+    <div class="overflow-hidden flex-1">
+      <div id="liveTickerTrack" class="ticker-track font-mono text-[11px] tracking-tight">
+        <div class="px-5 text-ivory/50">Awaiting NSE EOD CSV feed...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="px-4 sm:px-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2 lg:py-0 lg:h-16">
+
+    <div class="flex items-center gap-3 shrink-0">
+      <button id="sidebarToggleBtn" type="button" aria-label="Toggle sidebar" aria-controls="sidebarRail" aria-expanded="true" class="p-2 rounded-sm border border-white/[0.12] text-ivory/80 hover:text-gold-400 hover:border-gold-400/60 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+      <!-- Brand Crest -->
+      <a href="#" class="flex items-center group">
+        <div>
+          <span class="font-serif text-base sm:text-lg tracking-[0.2em] font-semibold text-ivory block leading-none">
+            KASTBHANJAN CAPITAL
+          </span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- Date Picker, Sync & Local CSV Upload Fallback -->
+    <div class="flex items-center gap-2">
+      <label for="nseDateInput" class="sr-only xl:not-sr-only font-mono text-[9px] uppercase tracking-widest text-ivory/50">Trading Date (EOD)</label>
+      <input id="nseDateInput" type="date" title="Trading Date (EOD)" class="cursor-pointer px-2.5 py-1.5 rounded-sm bg-surface border border-white/[0.12] font-mono text-xs text-ivory focus:outline-none focus:border-gold-400" />
+      <button id="syncNseBtn" type="button" class="px-3 sm:px-4 py-2 rounded-sm bg-gold-400 text-canvas font-mono text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap hover:bg-gold-500 transition-colors">
+        Fetch NSE Data
+      </button>
+      <label id="loadCsvLabel" for="csvFileInput" title="Upload or drag-and-drop official CSVs downloaded from archives.nseindia.com" class="cursor-pointer px-3 py-2 rounded-sm border border-white/[0.14] bg-surface hover:border-gold-400 text-ivory/80 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors">
+        Load CSV
+      </label>
+      <input id="csvFileInput" type="file" accept=".csv" multiple class="hidden" />
+    </div>
+  </div>
+</header>

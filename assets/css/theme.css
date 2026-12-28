@@ -1,0 +1,149 @@
+/* ================================================================
+   MIDNIGHT PRO
+   Professional Financial Scanner Theme
+   Dark Mode: Default
+   Light Mode: Institutional Slate
+================================================================ */
+
+/* ===================== LIGHT MODE ===================== */
+
+:root {
+  --bg-canvas: #F3F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EAF0F6;
+
+  --border-hairline: rgba(30, 48, 75, 0.10);
+  --border-subtle: rgba(30, 48, 75, 0.06);
+  --border-strong: rgba(30, 48, 75, 0.18);
+
+  --text-primary: #172438;
+  --text-secondary: #607086;
+  --text-muted: #8795A8;
+
+  --gold-200: #B7DCE5;
+  --gold-300: #63B9CC;
+  --gold-400: #159AB4;
+  --gold-500: #087D99;
+
+  --emerald-accent: #059669;
+  --crimson-accent: #DC4545;
+
+  --scroll-thumb: rgba(30, 48, 75, 0.22);
+
+  --accent-soft: rgba(21, 154, 180, 0.10);
+  --positive-soft: rgba(5, 150, 105, 0.10);
+  --negative-soft: rgba(220, 69, 69, 0.10);
+}
+
+/* ===================== DARK MODE ===================== */
+
+html.dark {
+  --bg-canvas: #0B1120;
+  --bg-surface: #101A2B;
+  --bg-elevated: #172438;
+
+  --border-hairline: rgba(148, 177, 210, 0.13);
+  --border-subtle: rgba(148, 177, 210, 0.08);
+  --border-strong: rgba(148, 177, 210, 0.22);
+
+  --text-primary: #E8F0FA;
+  --text-secondary: #9AACC2;
+  --text-muted: #71839B;
+
+  --gold-200: #B9F1F2;
+  --gold-300: #7DE0E4;
+  --gold-400: #36C5D0;
+  --gold-500: #16A9B8;
+
+  --emerald-accent: #36D399;
+  --crimson-accent: #FB7185;
+
+  --scroll-thumb: rgba(148, 177, 210, 0.24);
+
+  --accent-soft: rgba(54, 197, 208, 0.12);
+  --positive-soft: rgba(54, 211, 153, 0.12);
+  --negative-soft: rgba(251, 113, 133, 0.12);
+}
+
+/* ===================== GLOBAL ===================== */
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+
+  overflow-x: hidden;
+
+  font-feature-settings: "tnum" on, "lnum" on;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ===================== TYPOGRAPHY ===================== */
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ===================== BORDER REMAPPING ===================== */
+
+html:not(.dark) .border-white\/\[0\.08\],
+html:not(.dark) .divide-white\/\[0\.08\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-hairline) !important;
+}
+
+html:not(.dark) .border-white\/\[0\.06\],
+html:not(.dark) .border-white\/\[0\.05\],
+html:not(.dark) .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-subtle) !important;
+}
+
+html:not(.dark) .border-white\/\[0\.12\],
+html:not(.dark) .border-white\/\[0\.14\],
+html:not(.dark) .border-white\/\[0\.16\] {
+  border-color: var(--border-strong) !important;
+}
+
+/* ===================== BACKGROUND REMAPPING ===================== */
+
+html:not(.dark) .bg-white\/\[0\.1\] {
+  background-color: rgba(30, 48, 75, 0.10) !important;
+}
+
+/* ===================== SCROLLBAR ===================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 20px;
+}
+
+/* ===================== SELECTION ===================== */
+
+::selection {
+  background: rgba(54, 197, 208, 0.25);
+  color: var(--text-primary);
+}
+
+/* ===================== FOCUS ===================== */
+
+:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
+}

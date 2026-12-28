@@ -1,0 +1,134 @@
+/* Continuous Ticker Marquee */
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 48s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Minimalist Thin Scrollbar */
+.minimal-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.minimal-scroll::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+.minimal-scroll::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+}
+.minimal-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-400);
+}
+
+/* Sortable table headers & pager */
+.sort-btn {
+  text-transform: uppercase;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sort-btn:hover { color: var(--gold-400); }
+.sort-btn::after { content: ' \2195'; opacity: 0.35; }
+th[aria-sort="ascending"] .sort-btn::after { content: ' \25B2'; opacity: 1; color: var(--gold-400); }
+th[aria-sort="descending"] .sort-btn::after { content: ' \25BC'; opacity: 1; color: var(--gold-400); }
+
+.page-btn {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg-surface);
+}
+.page-btn:hover:not(:disabled) { border-color: var(--gold-400); color: var(--gold-400); }
+.page-btn:disabled { opacity: 0.4; }
+
+/* Fixed layout keeps a table's width and columns the same on every page */
+.paged-table { table-layout: fixed; width: 100%; }
+.paged-table th,
+.paged-table td { overflow: hidden; text-overflow: ellipsis; }
+
+/* Page Loader */
+#pageLoader {
+  background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+}
+.loader-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--gold-400);
+}
+
+/* Right-hand stock drawer */
+#stockDrawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(48rem, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--border-strong);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#stockDrawer[open] {
+  display: flex;
+  flex-direction: column;
+  animation: drawerIn 0.2s ease;
+}
+#stockDrawer::backdrop { background: rgba(0, 0, 0, 0.5); }
+html:has(#stockDrawer[open]) { overflow: hidden; }
+#stockDrawerBody { flex: 1 0 auto; }
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stockDrawer[open] { animation: none; }
+}
+
+/* The deep-dive's breakpoints follow the window, so the narrower drawer overrides them */
+#stockDrawer .editorial-container {
+  max-width: 100%;
+  padding: 1.25rem;
+}
+#stockDrawer .bento-security-grid { display: block; }
+#stockDrawer .bento-security-grid > * + * { margin-top: 1.5rem; }
+#stockDrawer dl,
+#stockDrawer .bento-col-7 > .grid {
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+}
+#stockDrawer .lg\:grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+#stockDrawer .lg\:flex-row {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Drag & Drop Overlay Highlight */
+body.drag-active::after {
+  content: "Drop NSE Archive CSV Files Here (Bhavcopy / Indices / 52W High-Low)";
+  position: fixed;
+  inset: 16px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 17, 32, 0.88);
+  border: 2px dashed var(--gold-400);
+  color: #B9F1F2;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}

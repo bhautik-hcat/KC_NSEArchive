@@ -1,0 +1,187 @@
+<!-- =====================================================================
+     6. SECTION 03: LIVE NSE BHAVCOPY QUANTITATIVE SCREENER
+====================================================================== -->
+<section id="bhavcopy-screener" class="py-14 sm:py-16 border-b border-white/[0.08]">
+  <div class="editorial-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="flex flex-col mb-6 gap-4">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold-400 block mb-1.5">
+          03 // Real-Time Filter on Fetched Bhavcopy Universe
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+          NSE Bhavcopy Screener
+        </h2>
+      </div>
+
+      <div id="screenerFilters" class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+      <select id="screenerSectorSelect" aria-label="Limit to a sector" class="px-2.5 py-2 rounded-sm bg-surface border border-white/[0.12] font-mono text-xs text-ivory focus:outline-none focus:border-gold-400">
+        <option value="">All sectors</option>
+      </select>
+      <select id="screenerIndexSelect" aria-label="Limit to index members" title="Current index members as published by NSE" class="px-2.5 py-2 rounded-sm bg-surface border border-white/[0.12] font-mono text-xs text-ivory focus:outline-none focus:border-gold-400">
+        <option value="">All securities</option>
+        <optgroup label="Broad market">
+          <option value="ind_nifty50list">Nifty 50</option>
+          <option value="ind_niftynext50list">Nifty Next 50</option>
+          <option value="ind_nifty100list">Nifty 100</option>
+          <option value="ind_nifty200list">Nifty 200</option>
+          <option value="ind_nifty500list">Nifty 500</option>
+          <option value="ind_niftymidcap100list">Nifty Midcap 100</option>
+          <option value="ind_niftysmallcap100list">Nifty Smallcap 100</option>
+        </optgroup>
+        <optgroup label="Sectors">
+          <option value="ind_niftyautolist">Nifty Auto</option>
+          <option value="ind_niftybanklist">Nifty Bank</option>
+          <option value="ind_niftyconsumerdurableslist">Nifty Consumer Durables</option>
+          <option value="ind_niftyenergylist">Nifty Energy</option>
+          <option value="ind_niftyfinancelist">Nifty Financial Services</option>
+          <option value="ind_niftyfmcglist">Nifty FMCG</option>
+          <option value="ind_niftyhealthcarelist">Nifty Healthcare</option>
+          <option value="ind_niftyitlist">Nifty IT</option>
+          <option value="ind_niftymedialist">Nifty Media</option>
+          <option value="ind_niftymetallist">Nifty Metal</option>
+          <option value="ind_niftyoilgaslist">Nifty Oil &amp; Gas</option>
+          <option value="ind_niftypharmalist">Nifty Pharma</option>
+          <option value="ind_nifty_privatebanklist">Nifty Private Bank</option>
+          <option value="ind_niftypsubanklist">Nifty PSU Bank</option>
+          <option value="ind_niftyrealtylist">Nifty Realty</option>
+        </optgroup>
+      </select>
+      <div class="relative w-full lg:w-72">
+        <input id="screenerSearchInput" type="text" placeholder="Filter by symbol (e.g. CAMS, TATA)..." class="w-full pl-9 pr-8 py-2 rounded-sm bg-surface border border-white/[0.12] font-mono text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-400 uppercase" />
+        <svg class="w-3.5 h-3.5 text-gold-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+        </svg>
+        <button id="clearScreenerBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 font-mono text-xs text-ivory/50 hover:text-gold-400">✕</button>
+      </div>
+      </div>
+    </div>
+
+    <div role="group" aria-label="Screener view" class="inline-flex gap-1.5 mb-4 font-mono text-[11px]">
+      <button type="button" data-screener-view="stocks" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Stocks</button>
+      <button type="button" data-screener-view="sectors" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Sector Summary</button>
+    </div>
+
+    <div id="screenerSectorsView" class="hidden bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-white/[0.08] bg-canvas flex flex-wrap justify-between gap-2 font-mono text-[11px] text-ivory/60">
+        <span id="sectorCoverage"></span>
+        <span>Click a sector to list its stocks</span>
+      </div>
+      <div class="overflow-x-auto minimal-scroll">
+        <table class="w-full border-collapse font-mono text-xs text-right">
+          <thead class="bg-elevated text-[10px] uppercase text-ivory/55">
+            <tr>
+              <th class="py-3 px-3 text-left"><button type="button" class="sort-btn" data-sector-sort="sector">Sector</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-sort="stocks">Stocks</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-sort="advances">Advances</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-sort="declines">Declines</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-sort="avgChange" title="Simple average of the stocks' daily change">Avg Chg %</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-sector-sort="turnoverCr">Turnover (₹ Cr)</button></th>
+            </tr>
+          </thead>
+          <tbody id="sectorSummaryBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="6" class="py-8 text-center text-ivory/50">Awaiting sector classification (requires the local server)...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="screenerStocksView">
+    <!-- Real Quantitative Factor Filter Tabs -->
+    <div id="screenerPresetTabs" class="flex flex-wrap gap-1.5 mb-5">
+      <button data-preset="turnover" class="preset-btn active px-3 py-1.5 rounded-sm font-mono text-[11px] font-semibold bg-gold-400 text-canvas transition-colors">
+        Top Turnover (Institutional)
+      </button>
+      <button data-preset="gainers" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        Top Gainers (%)
+      </button>
+      <button data-preset="losers" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        Top Losers (%)
+      </button>
+      <button data-preset="high-delivery" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        High Delivery (&ge;65% &amp; &gt;₹10 Cr)
+      </button>
+      <button data-preset="above-vwap" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        Closed Above VWAP
+      </button>
+      <button data-preset="reit-invit" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        REITs &amp; InvITs (RR / IV)
+      </button>
+      <button data-preset="near-high" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        Near 52W High (&le;5%)
+      </button>
+      <button data-preset="near-low" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        Near 52W Low (&le;5%)
+      </button>
+      <button data-preset="spikes" class="preset-btn px-3 py-1.5 rounded-sm font-mono text-[11px] bg-surface text-ivory/70 hover:text-ivory border border-white/[0.08] transition-colors">
+        Delivery &amp; Volume Spikes
+      </button>
+    </div>
+
+    <div id="spikeModeBar" class="hidden flex flex-wrap items-center gap-3 mb-4 font-mono text-[11px]">
+      <div role="group" aria-label="Spike type" class="inline-flex flex-wrap gap-1.5">
+        <button type="button" data-spike-mode="both" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Both</button>
+        <button type="button" data-spike-mode="volume" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Volume &ge;2&times; average</button>
+        <button type="button" data-spike-mode="delivery" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Delivery % &ge;20 points above average</button>
+      </div>
+      <span id="spikeBasis" class="text-ivory/50"></span>
+    </div>
+
+    <!-- Screener Data Table -->
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-white/[0.08] bg-canvas flex items-center justify-between font-mono text-[11px] text-ivory/60">
+        <span>Matching Securities: <strong id="screenerMatchCount" class="text-gold-400">0</strong></span>
+        <span>Click a column to sort, or a row to open in Security Deep-Dive</span>
+      </div>
+      <div id="screenerScroll" class="overflow-x-auto max-h-[500px] overflow-y-auto minimal-scroll">
+        <table class="w-full text-left border-collapse font-mono text-xs">
+          <thead class="sticky top-0 bg-elevated border-b border-white/[0.08] text-[10px] uppercase text-ivory/55">
+            <tr>
+              <th class="py-3 px-4"><button type="button" class="sort-btn" data-screener-sort="symbol">Symbol</button></th>
+              <th class="py-3 px-3"><button type="button" class="sort-btn" data-screener-sort="series">Series</button></th>
+              <th class="py-3 px-3"><button type="button" class="sort-btn" data-screener-sort="sector">Sector</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="close">Close (₹)</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="changePct">Chg %</button></th>
+              <th data-cols="std" class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="avg">VWAP (₹)</button></th>
+              <th data-cols="std" class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="volume">Volume</button></th>
+              <th data-cols="wk52" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="high52">52W High</button></th>
+              <th data-cols="wk52" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="fromHigh">From High</button></th>
+              <th data-cols="wk52" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="low52">52W Low</button></th>
+              <th data-cols="wk52" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="fromLow">From Low</button></th>
+              <th data-cols="spike" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="volume">Volume</button></th>
+              <th data-cols="spike" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="avgVolume">20D Avg Vol</button></th>
+              <th data-cols="spike" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="volRatio">Vol &times;</button></th>
+              <th data-cols="spike" class="hidden py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="delivDelta" title="Delivery % today minus the 20-session average, in percentage points">Deliv vs Avg</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-screener-sort="turnoverCr">Turnover (₹ Cr)</button></th>
+              <th class="py-3 px-4 text-right"><button type="button" class="sort-btn" data-screener-sort="delivPer">Deliv %</button></th>
+            </tr>
+          </thead>
+          <tbody id="screenerTableBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="8" class="py-10 text-center text-ivory/50">Awaiting NSE Bhavcopy universe...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+        <span id="screenerRangeLabel" aria-live="polite">0 rows</span>
+        <label class="flex items-center gap-2">Rows per page
+          <select id="screenerPageSize" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+        </label>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="screenerFirstBtn" class="page-btn" disabled>&laquo; First</button>
+          <button type="button" id="screenerPrevBtn" class="page-btn" disabled>&lsaquo; Prev</button>
+          <span id="screenerPageLabel" class="px-1">Page 1 of 1</span>
+          <button type="button" id="screenerNextBtn" class="page-btn" disabled>Next &rsaquo;</button>
+          <button type="button" id="screenerLastBtn" class="page-btn" disabled>Last &raquo;</button>
+        </div>
+      </div>
+    </div>
+    </div>
+
+  </div>
+</section>

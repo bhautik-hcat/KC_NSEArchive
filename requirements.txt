@@ -1,0 +1,2 @@
+# Only the FII derivatives statistics (.xls) need a third-party package.
+xlrd==2.0.2

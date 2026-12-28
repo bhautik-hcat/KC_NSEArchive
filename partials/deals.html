@@ -1,0 +1,74 @@
+<!-- =====================================================================
+     SECTION 05: BULK & BLOCK DEALS
+====================================================================== -->
+<section id="deals" class="py-14 sm:py-16 border-b border-white/[0.08]">
+  <div class="editorial-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+      <div>
+        <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold-400 block mb-1.5">
+          05 // bulk.csv + block.csv
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+          Bulk &amp; Block Deals
+        </h2>
+        <span id="dealsDate" class="font-mono text-[11px] text-ivory/50">—</span>
+      </div>
+      <input id="dealsSearchInput" type="search" aria-label="Search deals" placeholder="Search symbol, company or client..." class="w-full lg:w-72 px-3 py-2 rounded-sm bg-surface border border-white/[0.12] font-mono text-xs text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-400" />
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
+      <div role="group" aria-label="Deal type" class="inline-flex gap-1.5">
+        <button type="button" data-deals-type="bulk" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Bulk Deals</button>
+        <button type="button" data-deals-type="block" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Block Deals</button>
+      </div>
+      <div role="group" aria-label="Trade side" class="inline-flex gap-1.5">
+        <button type="button" data-deals-side="" aria-pressed="true" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">All</button>
+        <button type="button" data-deals-side="BUY" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Buy</button>
+        <button type="button" data-deals-side="SELL" aria-pressed="false" class="px-3 py-1.5 rounded-sm border border-white/[0.12] text-ivory/70 aria-pressed:bg-gold-400 aria-pressed:text-canvas aria-pressed:font-semibold">Sell</button>
+      </div>
+    </div>
+
+    <div class="bento-card border border-white/[0.08] bg-surface rounded-sm overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-white/[0.08] bg-canvas font-mono text-[11px] text-ivory/60" id="dealsSummary">—</div>
+      <div id="dealsScroll" class="overflow-x-auto max-h-[500px] overflow-y-auto minimal-scroll">
+        <table class="w-full text-left border-collapse font-mono text-xs">
+          <thead class="sticky top-0 bg-elevated border-b border-white/[0.08] text-[10px] uppercase text-ivory/55">
+            <tr>
+              <th class="py-3 px-4"><button type="button" class="sort-btn" data-deals-sort="symbol">Symbol</button></th>
+              <th class="py-3 px-3"><button type="button" class="sort-btn" data-deals-sort="name">Security</button></th>
+              <th class="py-3 px-3"><button type="button" class="sort-btn" data-deals-sort="client">Client</button></th>
+              <th class="py-3 px-3"><button type="button" class="sort-btn" data-deals-sort="side">Side</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-deals-sort="quantity">Quantity</button></th>
+              <th class="py-3 px-3 text-right"><button type="button" class="sort-btn" data-deals-sort="price">Price (₹)</button></th>
+              <th class="py-3 px-4 text-right"><button type="button" class="sort-btn" data-deals-sort="valueCr">Value (₹ Cr)</button></th>
+            </tr>
+          </thead>
+          <tbody id="dealsTableBody" class="divide-y divide-white/[0.06]">
+            <tr><td colspan="7" class="py-10 text-center text-ivory/50">Awaiting NSE deal reports (requires the local server)...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="px-4 py-2.5 border-t border-white/[0.08] bg-canvas flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ivory/60">
+        <span id="dealsRangeLabel" aria-live="polite">0 rows</span>
+        <label class="flex items-center gap-2">Rows per page
+          <select id="dealsPageSize" class="bg-surface text-ivory border border-white/[0.12] rounded-sm px-2 py-1">
+            <option>5</option>
+            <option selected>10</option>
+            <option>20</option>
+            <option>50</option>
+            <option>100</option>
+          </select>
+        </label>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-deals-page="first" class="page-btn" disabled>&laquo; First</button>
+          <button type="button" data-deals-page="prev" class="page-btn" disabled>&lsaquo; Prev</button>
+          <span id="dealsPageLabel" class="px-1">Page 1 of 1</span>
+          <button type="button" data-deals-page="next" class="page-btn" disabled>Next &rsaquo;</button>
+          <button type="button" data-deals-page="last" class="page-btn" disabled>Last &raquo;</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

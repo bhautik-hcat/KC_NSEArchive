@@ -1,0 +1,49 @@
+<!-- =====================================================================
+     3. LIVE NSE ARCHIVES CONNECTION & CONTROL STRIP
+====================================================================== -->
+<section class="border-b border-white/[0.08] py-10 sm:py-12">
+  <div class="editorial-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+    <!-- Editorial Header -->
+    <div class="space-y-2.5">
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold leading-[1.08] tracking-tight text-ivory">
+        <span class="text-gold-400 italic font-normal">Equity &amp; Index Terminal.</span>
+      </h1>
+      <p class="text-sm text-ivory/65 max-w-2xl leading-relaxed">
+        End-of-day equity, index, derivatives, deal and institutional activity reports, sourced from official NSE India data.
+      </p>
+    </div>
+
+    <!-- Status Banner & Direct Archive Links -->
+    <div id="syncStatusBar" class="border border-white/[0.08] bg-surface rounded-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px]">
+      <div class="flex items-center gap-2.5">
+        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-gold-400 animate-pulse shrink-0"></span>
+        <span id="syncStatusText" class="text-ivory/80">Checking local NSE proxy connection...</span>
+      </div>
+      <div id="archiveDirectLinks" class="flex flex-wrap items-center gap-3 text-[10px]">
+        <!-- Populated with exact clickable archives.nseindia.com CSV links -->
+      </div>
+    </div>
+
+    <!-- Market Breadth Summary Strip (100% Computed from Real Bhavcopy Rows) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 border border-white/[0.08] bg-surface divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] rounded-sm font-mono">
+      <div class="p-4">
+        <span class="text-[10px] uppercase tracking-wider text-ivory/45 block">EQ Securities Traded</span>
+        <span id="statTotalStocks" class="text-xl font-semibold text-ivory mt-1 block">—</span>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] uppercase tracking-wider text-ivory/45 block">Advances / Declines</span>
+        <span id="statAdvDec" class="text-xl font-semibold text-ivory mt-1 block">—</span>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] uppercase tracking-wider text-ivory/45 block">Total EQ Turnover</span>
+        <span id="statTotalTurnover" class="text-xl font-semibold text-gold-400 mt-1 block">—</span>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] uppercase tracking-wider text-ivory/45 block">Market Avg Delivery %</span>
+        <span id="statAvgDeliv" class="text-xl font-semibold text-emerald-400 mt-1 block">—</span>
+      </div>
+    </div>
+
+  </div>
+</section>
