@@ -61,12 +61,14 @@ function renderCashHistory() {
       cell(row, fmtNum(point[`${who}Sell`] ?? NaN), 'text-ivory/75');
       cell(row, net === null ? '—' : signed(net), `font-semibold ${netColor(net)}`);
     }
+    const combined = point.fiiNet == null || point.diiNet == null ? null : point.fiiNet + point.diiNet;
+    cell(row, combined === null ? '—' : signed(combined), `font-semibold ${netColor(combined)}`);
     return row;
   });
 
   if (!rows.length) {
     const row = document.createElement('tr');
-    cell(row, trendMessage.cash, 'py-8 text-center text-ivory/50').colSpan = 7;
+    cell(row, trendMessage.cash, 'py-8 text-center text-ivory/50').colSpan = 8;
     rows.push(row);
   }
   document.getElementById('cashHistoryBody').replaceChildren(...rows);
